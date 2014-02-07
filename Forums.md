@@ -76,4 +76,21 @@ So, we need to tie this nav link generation with the forums defined in the `Thre
 
 We need to generate these forum pages (keep the forum routes intact? '/forum' = general, '/forum/community' = community manager, '/forum/admin' = admin? Cool URIs don't change and all that), using a forum type from thread and user access levels.
 
+There's mention of `forum_index` in places, though not in any way which leads to new forums being made available. In `templates/i/comment_rs/forum.tx`:
+
+    <: if $forum_index { :>
+        <: include "forum/nav.tx" { current_page => 'general' } :>
+    <: } else { :>
+        <: include "forum/nav.tx" { current_page => 'other' } :>
+    <: } :>
+
+Which is stashed in the context in `lib/DDGC/Web/Controller/Forum.pm`:
+
+    sub index : Chained('userbase') PathPart('') Args(0) {
+      my ( $self, $c ) = @_;
+      $c->bc_index;
+      $self->set_grouped_comments($c,'index',$c->d->forum->comments_grouped_threads);
+      $c->stash->{forum_index} = 1;
+    }
+
 What's next? Stay tuned!
