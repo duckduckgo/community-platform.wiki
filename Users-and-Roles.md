@@ -2,7 +2,8 @@ How do we ascertain the user class? Are they an admin? A community manager?
 
 Let's have a look at the schema:
 
-
+    ddgc=# \d users
+                                                Table "public.users"
                Column           |           Type           |                     Modifiers                      
     ----------------------------+--------------------------+----------------------------------------------------
      id                         | integer                  | not null default nextval('users_id_seq'::regclass)
