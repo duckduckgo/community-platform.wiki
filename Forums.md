@@ -51,7 +51,7 @@ Forum 1, where's that defined? `lib/DDGC/DB/Result/Thread.pm`:
       }
     }
 
-The General Rambling forum, as we expect. Except this data is not tied to forum rendering. Links in `templates/forum/nav.tx`:
+The General Rambling forum, as we expect. Except this data is not tied to forum or link generation. Links in `templates/forum/nav.tx`:
 
     <: my $general_name = "General Ramblings" :>
     <: my $ideas_name = "Instant Answers" :>
@@ -70,7 +70,7 @@ The General Rambling forum, as we expect. Except this data is not tied to forum 
             </span>
     <: } else { :>
 
-Links to (our currently only) Forum and Instant Answers.
+Links to (our currently only) Forum and Instant Answers, pretty much hard-coded.
 
 So, we need to tie this nav link generation with the forums defined in the `Thread` model and the [[user roles|Users and Roles]] (i.e. only link to forums the current role has permission to read).
 
