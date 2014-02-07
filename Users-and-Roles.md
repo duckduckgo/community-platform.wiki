@@ -32,5 +32,13 @@ Well, admin users have the `admin` field set to 1. When an admin changes user ro
            -------------------
             ["forum_manager","idea_manager"]
             (1 row)
-        
+
+And the User model has all the requisite code for deciding which `flags` are set:
+
+    sub is {
+    	my ( $self, $flag ) = @_;
+    	return 1 if $self->admin;
+    	return $self->has_flag($flag);
+    }
+
 What is the `roles` column for? Stay tuned!
