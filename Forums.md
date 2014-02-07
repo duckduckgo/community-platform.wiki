@@ -1,4 +1,4 @@
-The "Instant Answers" and "General Ramblings" forum are separate controllers entirely which might be fair enough, since they have differing behaviour (mainly votes, look & feel).
+The "Instant Answers" and "General Ramblings" forum are separate controllers entirely which might be fair enough, since they have differing behaviour (mainly votes, status ("Needs a Developer"...) look & feel).
 
 If we want to create new forums for [[Different user Roles|Users and Roles]], what's in place?
 
