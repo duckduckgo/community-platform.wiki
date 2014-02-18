@@ -112,7 +112,7 @@ start_ddgc.sh signals daemontools to start ddgc_web_fastcgi.pl process and remov
 
 Adds the community-platform dist to duckpan.
 
-# Questions:
+### Questions:
 
 When is script/ddgc_db_autoupgrade.pl performed?
 
@@ -120,4 +120,14 @@ Would deploying to a dated directory (e.g. ~/deploy/ddgc-201402181145) and makin
 
 Does the perlbrew/DDGC environment need to be imported multiple times?
 
-Is this script used?!
+Is this script used?
+
+## ddgc_db_autoupgrade.pl
+
+This script generates a [`SQL::Translator::Diff`](https://metacpan.org/pod/SQL::Translator::Diff) between the currently deployed schema and the new one described in `DBIx::Class schema` in `DDGC::DB`.
+
+### Questions:
+
+Should we use schema versioning + `DBIx::Class::DeploymentHandler`?
+
+## 
