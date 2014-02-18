@@ -89,7 +89,7 @@ Recreate cache directory.
 	cp -ar ~/live/share/docroot_duckpan/* ~/ddgc/duckpan/ &&
 ```
 
-Relocate static elements.
+Relocate static elements - ~/live/share/docroot/ contains DDGC static/error pages, ~/live/share/docroot_duckpan/  contains duckpan.org static/error pages.
 
 ```bash
 	echo Starting new system... && 
