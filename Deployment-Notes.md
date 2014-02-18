@@ -111,3 +111,13 @@ start_ddgc.sh signals daemontools to start ddgc_web_fastcgi.pl process and remov
 ```
 
 Adds the community-platform dist to duckpan.
+
+# Questions:
+
+When is script/ddgc_db_autoupgrade.pl performed?
+
+Would deploying to a dated directory (e.g. ~/deploy/ddgc-201402181145) and making ~/live a symlink to this allow for atomic upgrade process and backups in one step?
+
+Does the perlbrew/DDGC environment need to be imported multiple times?
+
+Is this script used?!
