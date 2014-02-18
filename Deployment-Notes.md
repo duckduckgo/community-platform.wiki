@@ -35,7 +35,7 @@ We then copy the release tarball over to this remote directory with scp, and sta
 	. /home/ddgc/ddgc_config.sh &&
 ```
 
-Initialising perlbrew and DDGC config.
+Initialising perlbrew and DDGC config - ddgc_config.sh exports environment variables for the DDGC application, database/email/XMPP etc. credentials.
 
 ```bash
 	cd ~/deploy &&
@@ -59,13 +59,15 @@ Install dependencies and static site elements.
 
 Create a "maintenance" flag - other processes can check for the existence of this to detect ongoing maintenance.
 
+The stop_ddgc.sh script signals daemontools to stop the ddgc_web_fastcgi.pl process.
+
 ```bash
 	echo Copying new files in place... && 
 	. /home/ddgc/perl5/perlbrew/etc/bashrc &&
 	. /home/ddgc/ddgc_config.sh &&
 ```
 
-Initialising perlbrew again / DDGC config... is this necessary?
+Initialising perlbrew again / DDGC config... is this necessary here?
 
 
 ```bash
@@ -73,30 +75,39 @@ Initialising perlbrew again / DDGC config... is this necessary?
 	mv ~/deploy ~/live &&
 ```
 
+Backup live, move deployed code to live endpoint.
+
 ```bash
 	rm -rf ~/cache &&
 	mkdir ~/cache &&
 ```
+
+Recreate cache directory.
 
 ```bash
 	cp -ar ~/live/share/docroot/* ~/docroot/ &&
 	cp -ar ~/live/share/docroot_duckpan/* ~/ddgc/duckpan/ &&
 ```
 
+Relocate static elements.
+
 ```bash
 	echo Starting new system... && 
 	sudo /usr/local/sbin/start_ddgc.sh &&
+```
+
+start_ddgc.sh signals daemontools to start ddgc_web_fastcgi.pl process and removes the ddgc_web_maintenance flag.
+
+```bash
 	. /home/ddgc/perl5/perlbrew/etc/bashrc &&
 	. /home/ddgc/ddgc_config.sh &&
 ```
+
+...
 
 ```bash
 	cd ~/live &&
 	script/ddgc_add_duckpan_dist.pl ddgc $2
 ```
 
-## ddgc_config.sh
-
-## /usr/local/sbin/stop_ddgc.sh
-
-
+Adds the community-platform dist to duckpan.
