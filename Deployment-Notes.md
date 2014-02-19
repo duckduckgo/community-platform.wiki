@@ -35,7 +35,7 @@ We then copy the release tarball over to this remote directory with scp, and sta
 	. /home/ddgc/ddgc_config.sh &&
 ```
 
-Initialising perlbrew and DDGC config - ddgc_config.sh exports environment variables for the DDGC application, database/email/XMPP etc. credentials.
+Initialising perlbrew and DDGC config - ddgc_config.sh exports environment variables for the DDGC application, database/email/XMPP etc. credentials. ddgc_config.sh is not and should not be in public revision control, it is created on a per-host basis.
 
 ```bash
 	cd ~/deploy &&
@@ -112,6 +112,8 @@ start_ddgc.sh signals daemontools to start ddgc_web_fastcgi.pl process and remov
 
 Adds the community-platform dist to duckpan.
 
+
+
 ### Questions:
 
 When is script/ddgc_db_autoupgrade.pl performed?
@@ -130,4 +132,18 @@ This script generates a [`SQL::Translator::Diff`](https://metacpan.org/pod/SQL::
 
 Should we use schema versioning + `DBIx::Class::DeploymentHandler`?
 
-## 
+## ddgc_web_fastcgi.pl
+
+Launched by daemontools like so:
+
+```bash
+perl /home/ddgc/live/script/ddgc_web_fastcgi.pl --listen 127.0.0.1:8989 --nproc 5 -p /home/ddgc/web.pid ddgc 2>&1
+```
+
+Uses [`Catalyst::ScriptRunner`](https://metacpan.org/pod/Catalyst::ScriptRunner):
+
+```perl
+Catalyst::ScriptRunner->run('DDGC::Web', 'FastCGI');
+```
+
+...to run [`Catalyst::Script::FastCGI`](https://metacpan.org/pod/Catalyst::Script::FastCGI) with the `DDGC::Web` application loaded.
