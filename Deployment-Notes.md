@@ -42,7 +42,7 @@ Initialising perlbrew and DDGC config - ddgc_config.sh exports environment varia
 	tar xz --strip-components=1 -f $2 &&
 ```
 
-Extract the tarball, omitting the top level directory from path names (DDGC-0.940 in our example).
+Extract the tarball, omitting the top level directory from path names (DDGC-0.940/ in our example).
 
 ```bash
 	cpanm -n --installdeps . &&
