@@ -57,7 +57,7 @@ Install dependencies and static site elements.
 	sudo /usr/local/sbin/stop_ddgc.sh && 
 ```
 
-Create a "maintenance" flag - other processes can check for the existence of this to detect ongoing maintenance.
+Create a "maintenance" flag - other processes (e.g. nginx) can check for the existence of this to detect ongoing maintenance.
 
 The stop_ddgc.sh script signals daemontools to stop the ddgc_web_fastcgi.pl process.
 
