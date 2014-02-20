@@ -1,4 +1,9 @@
-# Community Platform
+- https://github.com/jbarrett/community-platform/blob/master/docs/live_to_view.pod
+- https://github.com/jbarrett/community-platform/blob/master/docs/backup.pod
+
+TODO: Integrate info below into existing deployment docs, when nearing completion for offline access.
+
+# Community Platform Deployment
 
 ## release.sh
 
@@ -114,7 +119,7 @@ Adds the community-platform dist to duckpan.
 
 
 
-### Questions:
+### Questions / Recommendations:
 
 When is script/ddgc_db_autoupgrade.pl performed?
 
@@ -128,7 +133,7 @@ Is this script used?
 
 This script generates a [`SQL::Translator::Diff`](https://metacpan.org/pod/SQL::Translator::Diff) between the currently deployed schema and the new one described in `DBIx::Class schema` in `DDGC::DB`.
 
-### Questions:
+### Questions / Recommendations:
 
 Should we use schema versioning + `DBIx::Class::DeploymentHandler`?
 
