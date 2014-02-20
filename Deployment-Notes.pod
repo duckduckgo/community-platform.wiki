@@ -8,7 +8,7 @@ TODO: Integrate info below into existing deployment docs, when nearing completio
 
 =head1 Community Platform Deployment
 
-=head2 release.sh
+=head2 ddgc_release.sh
 
 In L<script/ddgc_release.sh|https://github.com/jbarrett/community-platform/blob/master/script/ddgc_release.sh>, supplying the first parameter "view" or "prod" will set the target host to staging or live platform :
 
