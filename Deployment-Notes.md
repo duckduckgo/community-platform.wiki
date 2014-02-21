@@ -1,8 +1,6 @@
 - https://github.com/jbarrett/community-platform/blob/master/docs/live_to_view.pod
 - https://github.com/jbarrett/community-platform/blob/master/docs/backup.pod
 
-TODO: Integrate info below into existing deployment docs, when nearing completion for offline access.
-
 # Community Platform Deployment
 
 ## release.sh
@@ -153,11 +151,97 @@ Catalyst::ScriptRunner->run('DDGC::Web', 'FastCGI');
 
 ...to run [`Catalyst::Script::FastCGI`](https://metacpan.org/pod/Catalyst::Script::FastCGI) with the `DDGC::Web` application loaded.
 
-## nginx configs - duck.co
+## nginx configs - (view.)duck.co
+
+With 5 workers available on http://127.0.0.1:8989/, much of the work here amounts to serving this port. Notable config elements:
+
+```
+upstream ddgc {
+        server 127.0.0.1:8989;
+}
+```
+
+Uses [HttpUpstreamModule](http://wiki.nginx.org/HttpUpstreamModule) to create a http endpoint, ddgc. HttpUpstreamModule can take several servers and will round-robin load balance between them.
+
+The server definition defines some static elements, among them:
+
+```
+        root            /home/ddgc/docroot;
+
+        location /generated_css {
+                alias /home/ddgc/ddgc/cache/generated_css;
+        }
+
+        location /robots.txt {
+                alias /home/ddgc/ddgc/robots.txt;
+        }
+```
+
+Others are defined in a similar fashion.
+
+```
+        include         fastcgi_params_plack;
+        fastcgi_param   HTTPS   on;
+```
+
+The `fastcgi_params_plack` file contains parameters which should be passed to the application backend, such as `REQUEST_URI`. We also sets the `HTTPS` parameter (Apache would usually pass this parameter to its (Fast)CGI applications).
 
 
+```
+        location @ddgc {
+                if (-f /home/ddgc/ddgc_web_maintenance_long) {
+                        return 503;
+                }
+                if (-f /home/ddgc/ddgc_web_maintenance) {
+                        return 503;
+                }
+                fastcgi_pass ddgc;
+        }
+```
 
-## nginx configs - duckpan.org
+This is what passes requests to `upstream ddgc`, but only if there is no maintenance ongoing.
+
+There is a `/` location matcher which redirects to ``@ddgc` when no other conditions are matched - this attempts to find static files at `$uri` before forwarding the request to `@ddgc`:
+
+```
+        location / {
+                try_files $uri @ddgc;
+        }
+```
+
+The `@maintenance` location decides which error page to serve depending on the flag file present in ~/ddgc:
+
+```
+        location @maintenance {
+                if (-f /home/ddgc/ddgc_web_maintenance) {
+                        rewrite ^ /maintenance.html break;
+                }
+                if (-f /home/ddgc/ddgc_web_maintenance_long) {
+                        rewrite ^ /long_maintenance.html break;
+                }
+        }       
+
+        error_page 503 @maintenance;
+```
+
+Errors are redirected to a static page, apart from 404s, which go to the Roboduck 404 page in DDGC:
+
+```
+        error_page 403 405 502 504 @error;
+        error_page 404 @ddgc;
+
+        location @error {
+                rewrite ^ /error.html break;
+        }
+```
+
+The remaining sections redirect HTTP requests to HTTPS and help.(view.)dukgo.com requests to (view.)dukgo.com/help/
+
+### Questions / Recommendations:
+
+The definition for `location /ddgc_static` refers to `site_perl/5.16.2/auto/share/dist/DDGC-Static` with a warning "will need to changed if we update perl" - should this be moved completely? It appears to be the only thing depending on our perl version.
+
+## nginx configs - (view.)duckpan.org
 
 Simply serves the static pages in /home/ddgc/ddgc/duckpan, in summary:
 
