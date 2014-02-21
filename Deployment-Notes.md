@@ -152,3 +152,48 @@ Catalyst::ScriptRunner->run('DDGC::Web', 'FastCGI');
 ```
 
 ...to run [`Catalyst::Script::FastCGI`](https://metacpan.org/pod/Catalyst::Script::FastCGI) with the `DDGC::Web` application loaded.
+
+## nginx configs - duck.co
+
+
+
+## nginx configs - duckpan.org
+
+Simply serves the static pages in /home/ddgc/ddgc/duckpan, in summary:
+
+```
+        index   index.html;
+        location / {
+                root                    /home/ddgc/ddgc/duckpan;
+        }
+```
+
+Set the default index page to index.html (index pages contain the Dashing DuckPAN Duck ASCII : http://duckpan.org/ - smashing!)
+
+```
+        error_page      403     /forbidden.html;
+```
+
+Serve forbidden.html for any forbidden pages - requests for directory listings and such.
+
+```
+        error_page      404     = @404;
+        
+        location @404 {
+                rewrite ^/perldoc/(.*) https://metacpan.org/module/$1 redirect;
+                rewrite ^ /notfound.html redirect;
+        }
+```
+
+Requests for non-existant pages are:
+
+- served notfound.html in normal circumstances or...
+- Redirected to metacpan if they are a request for non-existent perl module docs.
+
+### Questions / Recommendations:
+
+Should duckpan.org have a config for HTTPS (even with a self signed cert)?
+
+A misbehaving or misconfigured client requesting HTTPS urls with be redirected to the first site nginx configured with SSL (in this case, duck.co) and be returned a 404.
+
+Is the metacpan redirect useful? Not sure what the use-case is.
