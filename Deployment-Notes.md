@@ -133,7 +133,7 @@ Each tasks depends on the success of the last. To deploy the same code to live:
 
 **When is script/ddgc_db_autoupgrade.pl performed?**
 
-While you can pass the the option `--doupgrade` option to perform the upgrades in the diff manually, the output of this script is currently reviewed and performed by hand.
+While you can pass the the option `--doupgrade` option to perform the upgrades in the diff manually, the output of this script is currently reviewed and performed by hand during deployment.
 
 **Would deploying to a dated directory (e.g. ~/deploy/ddgc-201402181145) and making ~/live a symlink to allow for atomic upgrade process and rollback in one step?**
 
@@ -145,12 +145,13 @@ No, this is an artifact of an earlier iteration of the deployment method and can
 
 **Observations on deployment run-through**
 
-Major issues:
+Issues:
 
-- Sync between staging and live, especially in deployed schemas.
+- Syncing versions between staging and live, especially regarding deployed schemas.
 - Following on from this, there appears to be no *easy* way to know the state of a given server, the last deployed version and so on.
+- Schema changes require no small amount of manual intervention.
 - Dependency resolution appears to be incomplete, deployment often stalled on errors to do with missing cpan dists.
-- Travis CI configs may be changed by release.
+- Travis CI configs (and possibly other files) may be changed by processes invoked by release.
 
 Recommendations:
 
@@ -159,14 +160,21 @@ Recommendations:
 - There should be some note taken of code and schema versions which have been deployed to staging/live platforms (i.e. how far ahead staging's version is, the steps required to bring live to the same state - a short deployment doc with bullet point steps required. Should there be a footer element with current version visible to admins?). Potentially one could add new deployment steps to git log messages under a `deployment` header to be pulled out by a script which could parse these out of log entries between tagged versions. Something as simple as this in the commit message - ideally these cases should be handled automatically, but some awareness up-front of potential issues never hurts:
 
 ```
+commit c85320d9ddb90c13f4a215f1f0a87b531ab3a410
+Author: John Barrett <john@jbrt.org>
+Date:   Mon Feb 24 17:44:42 2014 +0000
+
+New foobar magic.
+
 Deployment:
 
 - This version has schema changes - run ddgc_db_autoupgrade.pl
 - New dependency - Foo::Bar::Magic
 ```
 
-- Perhaps [`Dist::Zilla::Plugin::AutoPrereqs`](https://metacpan.org/pod/Dist::Zilla::Plugin::AutoPrereqs) could be added to dist.ini for dependency discovery. This generates a file which could trivially be incorporated into an automation system like Chef.
-- Commands with useful output in scripts should not be silenced.
+- Perhaps [`Dist::Zilla::Plugin::AutoPrereqs`](https://metacpan.org/pod/Dist::Zilla::Plugin::AutoPrereqs) could be added to dist.ini for additional dependency discovery. This generates a file which could trivially be incorporated into an automation system like Chef.
+- Commands with useful output in scripts should not be silenced (`ssh -q` in deploy script)
+- Are all merges to master discussed? Should there be a long-term 'dev' branch to focus development activity on with master branch reserved for deployment ready versions?
 
 ## ddgc_db_autoupgrade.pl
 
@@ -176,7 +184,7 @@ This script generates a [`SQL::Translator::Diff`](https://metacpan.org/pod/SQL::
 
 **Should we use schema versioning + `DBIx::Class::DeploymentHandler`?**
 
-It should perhaps be explored.
+It should perhaps be explored. Changes should occur within a transaction either way.
 
 ## ddgc_web_fastcgi.pl
 
