@@ -115,17 +115,58 @@ start_ddgc.sh signals daemontools to start ddgc_web_fastcgi.pl process and remov
 
 Adds the community-platform dist to duckpan.
 
+## dzil release
 
+This is invoked to actually perform the upgrade script on staging. [[DuckPAN-Overview#wiki-git-tagging]] explains some of the steps which occur here to create a dist for upload and tag on github, in summary:
+
+- Version is incremented
+- Tarball created, e.e. DDGC-0.940.tar.gz
+- Test suite performed.
+- `ddgc_release view DDGC-0.940.tar.gz`
+- Git tag created from new version and pushed to Github
+
+Each tasks depends on the success of the last. To deploy the same code to live:
+
+`ddgc_release prod DDGC-0.940.tar.gz`
 
 ### Questions / Recommendations:
 
-When is script/ddgc_db_autoupgrade.pl performed?
+**When is script/ddgc_db_autoupgrade.pl performed?**
 
-Would deploying to a dated directory (e.g. ~/deploy/ddgc-201402181145) and making ~/live a symlink to this allow for atomic upgrade process and backups in one step?
+While you can pass the the option `--doupgrade` option to perform the upgrades in the diff manually, the output of this script is currently reviewed and performed by hand.
 
-Does the perlbrew/DDGC environment need to be imported multiple times?
+**Would deploying to a dated directory (e.g. ~/deploy/ddgc-201402181145) and making ~/live a symlink to allow for atomic upgrade process and rollback in one step?**
 
-Is this script used?
+This should probably be explored.
+
+**Does the perlbrew/DDGC environment need to be imported multiple times?**
+
+No, this is an artifact of an earlier iteration of the deployment method and can safely be removed.
+
+**Observations on deployment run-through**
+
+Major issues:
+
+- Sync between staging and live, especially in deployed schemas.
+- Following on from this, there appears to be no *easy* way to know the state of a given server, the last deployed version and so on.
+- Dependency resolution appears to be incomplete, deployment often stalled on errors to do with missing cpan dists.
+- Travis CI configs may be changed by release.
+
+Recommendations:
+
+- Start with `dzil build` or `dzil test --release` to ensure we are in a fit state to deploy and generated files like travis.yml are committed.
+- While The ability to have some elasticity in schema definition is incredibly helpful to iterative development processes, there should perhaps be some discussion of proposed schema changes. Deployment difficulties and data loss are potential issues. (Is it going too far to suggest a database backup be performed as part of deployment any time there are schema changes?).
+- There should be some note taken of code and schema versions which have been deployed to staging/live platforms (i.e. how far ahead staging's version is, the steps required to bring live to the same state - a short deployment doc with bullet point steps required. Should there be a footer element with current version visible to admins?). Potentially one could add new deployment steps to git log messages under a `deployment` header to be pulled out by a script which could parse these out of log entries between tagged versions. Something as simple as this in the commit message - ideally these cases should be handled automatically, but some awareness up-front of potential issues never hurts:
+
+```
+Deployment:
+
+- This version has schema changes - run ddgc_db_autoupgrade.pl
+- New dependency - Foo::Bar::Magic
+```
+
+- Perhaps [`Dist::Zilla::Plugin::AutoPrereqs`](https://metacpan.org/pod/Dist::Zilla::Plugin::AutoPrereqs) could be added to dist.ini for dependency discovery. This generates a file which could trivially be incorporated into an automation system like Chef.
+- Commands with useful output in scripts should not be silenced.
 
 ## ddgc_db_autoupgrade.pl
 
@@ -133,7 +174,9 @@ This script generates a [`SQL::Translator::Diff`](https://metacpan.org/pod/SQL::
 
 ### Questions / Recommendations:
 
-Should we use schema versioning + `DBIx::Class::DeploymentHandler`?
+**Should we use schema versioning + `DBIx::Class::DeploymentHandler`?**
+
+It should perhaps be explored.
 
 ## ddgc_web_fastcgi.pl
 
