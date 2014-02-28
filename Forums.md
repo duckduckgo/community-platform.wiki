@@ -38,7 +38,7 @@ ddgc=# select distinct context from comment;
 
 If you look at [The forum page](https://duck.co/forum), specifically the "Latest comments on ..." section, these contexts match the models for the various entities the site has commenting available on (apart from Instant answers which has its own controller as discussed in [Abandoned Approach](#wiki-abandoned-approach)
 
-So, rather than extending the thread model with forums and having to perform work on the controller and all links pointing to forums (including support for legacy links), how much is involved in creating new contexts for use by threads/comments, including ACLs for levels like community leader, admin and so on.
+So, rather than extending the thread model with forums and having to perform work on the controller and all links pointing to forums (including support for legacy links), how much is involved in creating new contexts for use by threads/comments, including ACLs for levels like community leader, admin and so on?
 
 # Abandoned Approach
 
