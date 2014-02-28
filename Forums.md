@@ -1,3 +1,49 @@
+# Context
+
+More important than the thread's forum id (detailed below in [Abandoned Approach](#wiki-abandoned-approach) ) is the idea of a comment's context:
+
+```
+                                    Table "public.comment"
+   Column   |           Type           |                      Modifiers                       
+------------+--------------------------+------------------------------------------------------
+ id         | integer                  | not null default nextval('comment_id_seq'::regclass)
+ users_id   | bigint                   | 
+ content    | text                     | not null
+ context    | text                     | not null
+ context_id | bigint                   | not null
+ deleted    | integer                  | not null default 0
+ readonly   | integer                  | not null default 0
+ is_html    | integer                  | not null default 0
+ data       | text                     | not null default '{}'::text
+ created    | timestamp with time zone | not null
+ updated    | timestamp with time zone | not null
+ ghosted    | integer                  | not null default 1
+ checked    | bigint                   | 
+ seen_live  | integer                  | not null default 0
+ parent_id  | bigint                   | 
+```
+
+What is it?
+
+```
+ddgc=# select distinct context from comment;
+              context              
+-----------------------------------
+ DDGC::DB::Result::Thread
+ DDGC::DB::Result::User::Blog
+ DDGC::DB::Result::Idea
+ DDGC::DB::Result::Token::Language
+(4 rows)
+```
+
+If you look at [The forum page](https://duck.co/forum), specifically the "Latest comments on ..." section, these contexts match the models for the various entities the site has commenting available on (apart from Instant answers which has its own controller as discussed in [Abandoned Approach](#wiki-abandoned-approach)
+
+So, rather than extending the thread model with forums and having to perform work on the controller and all links pointing to forums (including support for legacy links), how much is involved in creating new contexts for use by threads/comments, including ACLs for levels like community leader, admin and so on.
+
+# Abandoned Approach
+
+Forum IDs are kind of half-formed, may require too much work to be worth what they bring.
+
 The "Instant Answers" and "General Ramblings" forum are separate controllers entirely which might be fair enough, since they have differing behaviour (mainly votes, status ("Needs a Developer"...) look & feel).
 
 If we want to create new forums for [[Different user Roles|Users and Roles]], what's in place?
@@ -93,4 +139,3 @@ Which is stashed in the context in `lib/DDGC/Web/Controller/Forum.pm`:
       $c->stash->{forum_index} = 1;
     }
 
-What's next? Stay tuned!
