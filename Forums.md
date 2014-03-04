@@ -40,6 +40,10 @@ If you look at [The forum page](https://duck.co/forum), specifically the "Latest
 
 So, rather than extending the thread model with forums and having to perform work on the controller and all links pointing to forums (including support for legacy links), how much is involved in creating new contexts for use by threads/comments, including ACLs for levels like community leader, admin and so on?
 
+## Ghost busting
+
+In theory, this should hide new comments by "ghost" users.
+
 # Abandoned Approach
 
 Forum IDs are kind of half-formed, may require too much work to be worth what they bring.
