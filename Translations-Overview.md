@@ -45,3 +45,5 @@ There will be a snazz diagram, like so:
 # Community platform
 
 ## [DDGC::LocaleDist](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/LocaleDist.pm)
+
+## https://github.com/duckduckgo/duckduckgo-publisher
