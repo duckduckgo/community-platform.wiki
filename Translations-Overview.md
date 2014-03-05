@@ -46,4 +46,10 @@ There will be a snazz diagram, like so:
 
 ## [DDGC::LocaleDist](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/LocaleDist.pm)
 
-## https://github.com/duckduckgo/duckduckgo-publisher
+## [duckduckgo-publisher](https://github.com/duckduckgo/duckduckgo-publisher)
+
+Also requires `HTML::Packer` and `JavaScript::Value::Escape`
+
+Translations! Flags! Great, except when...
+
+http://dontbubble.us/?kad=en_GB - no flag, wrong language.
