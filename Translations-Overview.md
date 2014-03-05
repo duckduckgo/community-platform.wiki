@@ -25,7 +25,7 @@ From [The Mission](https://github.com/duckduckgo/duckduckgo/blob/master/lib/DDG/
   lnp( msgctxt, msgid, msgid_plural, count, ... )
 ```
 
-
+https://github.com/jbarrett/duckduckgo-translate
 
 # Phases
 
