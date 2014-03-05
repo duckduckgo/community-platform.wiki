@@ -54,4 +54,4 @@ Translations! Flags! Great, except when...
 
 http://dontbubble.us/?kad=en_GB - no flag, wrong language.
 
-`name_in_english => decode_base64('R2VybWFuIG9mIEdlcm1hbnk=')` - why?
+`name_in_english => decode_base64('R2VybWFuIG9mIEdlcm1hbnk=')` - why? UTF-8 in source is well supported. JS problems?
