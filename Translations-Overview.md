@@ -53,3 +53,5 @@ Also requires `HTML::Packer` and `JavaScript::Value::Escape`
 Translations! Flags! Great, except when...
 
 http://dontbubble.us/?kad=en_GB - no flag, wrong language.
+
+`name_in_english => decode_base64('R2VybWFuIG9mIEdlcm1hbnk=')` - why?
