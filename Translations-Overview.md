@@ -31,11 +31,15 @@ https://github.com/jbarrett/duckduckgo-translate
 
 ## Tokenisation
 
-This is a manual process in which 
+This is a manual process in which text elements of a site are split up into tokens.
 
 ## Translation
 
+Tokens -> Community platform -> Locale package
+
 ## Deployment
+
+Locale packages -> servers
 
 # Data flow
 
