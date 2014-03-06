@@ -67,23 +67,57 @@ Locale packages -> servers
 There will be a snazz diagram, like so:
 
 ```
-  .----------------.
-  | Ducky  Quacks! |
-  '----------------'
-           |
-        Tokens
-           |
-           v
-          \o/           A human with   
-           | <----------excellent brain
-          / \
-           |
-         Zigs
-           |
-           v
-  .----------------.
-  | Great Justice! |
-  '----------------'
+      .------------.
+      | New domain |
+      | and texts  |
+      '------------'
+             |
+     Manual separation
+         of tokens    
+             |
+             v
+         .------.
+         | ???? |
+         '------'
+             |
+             |
+             |
+             v
+       .-----------.
+       |  Tokens   |
+       | (po file) |
+       '-----------'
+             |
+      duckpan poupload
+             |
+             v
+       .-----------.
+       | Community |
+       | Platform  |
+       '-----------'
+      \o/    |      o 
+       |    Cool   /|\
+      / \Volunteers/ \
+             |
+             v
+     .--------------.
+     | Translations |
+     '--------------'
+             |
+ ddgc_update_locale_dist.pl
+             |
+             v
+        .---------.
+        | DuckPAN |
+        '---------'
+             |
+          duckpan       
+   DDGC::Locale::$domain
+             |
+             v
+       .-----------.
+       | DDG Sites |
+       '-----------'
 ```
 
 # Scripts/Code
