@@ -74,61 +74,61 @@ Packages are created from the community platform and integrated into DuckPAN in 
 A very rough overview of the translation process:
 
 ```
-        .------------.
-        | New domain |
-        | and texts  |
-        '------------'
-               |
-       Manual separation
-           of tokens    
-               |
-               v
-      .----------------.
-      | Publisher Site |
-      | tx files - l() |
-      '----------------'
-               |               Publisher : xbin/site_scraper.sh      
-            Scraper <----------Locale::Simper : locale_simple_scraper
-               |
-               v
-         .-----------.
-         |  Tokens   |
-         | (po file) |
-         '-----------'         - $ duckpan poupload newsite.po                          
-               |               - Community platform -> Token domain management ->       
-        duckpan poupload<------        New token domain -> 'newsite'                    
-               |               - Translate -> po manager -> compare with token domain ->
-               v                       'newsite' -> Migrate this po to newsite          
-         .-----------.                                     ^
-         | Community |                                     |
-         | Platform  |                                     |
-         '-----------'                                     |
-        \o/    |      o                                    |
-         |    Cool   /|\                                   |
-        / \Volunteers/ \   Will upload/import of a new .po delete any existing translations?
-               |
-               v
-       .--------------.
-       | Translations |
-       '--------------'
-               |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
-   ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
-               |                                            ^
-               v                                            |
-          .---------.                                       |
-          | DuckPAN |         What are the precise criteria for an "approved" translation?
-          '---------'         In theory, sorting by votes, then experience                
-               |
-            duckpan       
-     DDGC::Locale::$domain
-               |
-               v
-         .-----------.
-         | DDG Sites |
-         '-----------'
+         .------------.
+         | New domain |
+         | and texts  |
+         '------------'
+                |
+        Manual separation
+            of tokens    
+                |
+                v
+       .----------------.
+       | Publisher Site |
+       | tx files - l() |
+       '----------------'
+                |               Publisher : xbin/site_scraper.sh      
+             Scraper <----------Locale::Simper : locale_simple_scraper
+                |
+                v
+          .-----------.
+          |  Tokens   |
+          | (po file) |
+          '-----------'         - $ duckpan poupload newsite.po                          
+                |               - Community platform -> Token domain management ->       
+         duckpan poupload<------        New token domain -> 'newsite'                    
+                |               - Translate -> po manager -> compare with token domain ->
+                v                       'newsite' -> Migrate this po to newsite          
+          .-----------.
+          | Community |
+          | Platform  |
+          '-----------'
+         \o/    |      o 
+          |    Cool   /|\
+         / \Volunteers/ \
+                |
+                v
+        .--------------.
+        | Translations |
+        '--------------'
+                |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
+    ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
+                |
+                v
+           .---------.
+           | DuckPAN |
+           '---------'
+                |
+             duckpan       
+      DDGC::Locale::$domain
+                |
+                v
+          .-----------.
+          | DDG Sites |
+          '-----------'
 ```
 
-# Scripts/Code
+# Code
 
 ## Community platform
 <!-- ## script/ddgc_translations_check.pl
@@ -157,6 +157,9 @@ The decision on which specific individual translation to include is in [`DDGC::D
 	}
 ```
 
+### DDGC::Web::Controller::Translate::Po
+
+The `upload` endpoint accepts new gettext files to duck.co/translate/po/upload. This simply stashes files in a cache as long as the login credentials/access level are sound (i.e. the supplied credentials are for a Translation Manager) and the file contains some translation entries. The destination filename is versioned with a time stamp. These files are then available for review/import from duck.co/translate/po. Clicking one of the uploaded files from here will allow to review / import new and modified tokens.
 
 ## [DuckDuck Go Publisher](https://github.com/duckduckgo/duckduckgo-publisher)
 
