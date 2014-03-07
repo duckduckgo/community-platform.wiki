@@ -157,7 +157,7 @@ The decision on which specific individual translation to include is in [`DDGC::D
 	}
 ```
 
-### DDGC::Web::Controller::Translate::Po
+### [DDGC::Web::Controller::Translate::Po](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/Web/Controller/Translate/Po.pm)
 
 The `upload` endpoint accepts new gettext files to duck.co/translate/po/upload. This simply stashes files in a cache as long as the login credentials/access level are sound (i.e. the supplied credentials are for a Translation Manager) and the file contains some translation entries. The destination filename is versioned with a time stamp. These files are then available for review/import from duck.co/translate/po. Clicking one of the uploaded files from here will allow to review / import new and modified tokens.
 
