@@ -2,29 +2,27 @@ See [The Mission](https://github.com/duckduckgo/duckduckgo/blob/master/lib/DDG/M
 
 # Components
 
-## Sites:
-
-### Repository duckduckgo-publisher/share/core
+## Repository duckduckgo-publisher/share/core
 
 Contains common elements between all sites (headers, footers, etc)
 
 <!-- **(Where is the css?)** -->
 
-### Repository  duckduckgo-publisher/share/site
+## Repository  duckduckgo-publisher/share/site
 
 Markup for individual sites. Tokens wrapped in calls: `l()`, `lp()` and so on to [Locale::Simple](https://metacpan.org/pod/Locale::Simple).
 
 There also appears to be a [DDG::Translate](https://github.com/duckduckgo/duckduckgo-translate/) module to perform similar (based on Locale::Simple?) though this appears to be unused currently and is not in DuckPAN.
 
-### Community platform duck.co/translate/po/upload
+## Community platform duck.co/translate/po/upload
 
 Running `duckpan poupload` sends a named (source/English) po (token/domain) files here -> https://duck.co/translate/po for integration with the community platform translation system.
 
-### Community platform duck.co/admin/token
+## Community platform duck.co/admin/token
 
 Management of new token domains (sites from publisher repository)
 
-### Community platform https://duck.co/translate
+## Community platform https://duck.co/translate
 
 Volunteer contributed translations, admin functions to manage .po files and add notes to tokens.
 
@@ -57,9 +55,11 @@ This is a manual process in which text elements of a site are split up into toke
 
 ## Uploading
 
-Gettext (.po) files are uploaded for a given site are uploaded to the community platform by the DuckPAN tool, e.g. `duckpan poupload dontbubbleus.po`.
+Gettext (.po) files are uploaded for a given site are uploaded to the community platform by the DuckPAN tool, e.g. `duckpan poupload dontbubbleus.po`. The Translation and Token Domain Admin interfaces are used to create a new Token Domain and add the tokens from the new .po file to it.
 
-<!-- Is this process destructive? -->
+The result of the query which generates the Translation front page is cached for up to an hour, so new domains could take some time to actually appear.
+
+<!-- Is this process destructive to existing translations? -->
 
 ## Translation
 
@@ -104,7 +104,7 @@ A very rough overview of the translation process:
          | Platform  |                                     |
          '-----------'                                     |
         \o/    |      o                                    |
-         |    Cool   /|\   How are new token domains *shown* in translation manager?        
+         |    Cool   /|\                                   |
         / \Volunteers/ \   Will upload/import of a new .po delete any existing translations?
                |
                v
@@ -113,11 +113,11 @@ A very rough overview of the translation process:
        '--------------'
                |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
    ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
-               |
-               v
-          .---------.
-          | DuckPAN |
-          '---------'
+               |                                            ^
+               v                                            |
+          .---------.                                       |
+          | DuckPAN |         What are the precise criteria for an "approved" translation?
+          '---------'         In theory, sorting by votes, then experience                
                |
             duckpan       
      DDGC::Locale::$domain
@@ -137,7 +137,19 @@ A very rough overview of the translation process:
 
 ### [DDGC::LocaleDist](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/LocaleDist.pm)
 
-Invoked by script/ddgc_update_locale_dist.pl
+Invoked by `script/ddgc_update_locale_dist.pl` - the important part of this invokes [`DDGC::DB::Result::Token::Domain::generate_pos`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Domain.pm) which calls [`DDGC::DB::Result::Token::Domain::Language::generate_po_for_locale_in_dir_as_with_fallback`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Domain/Language.pm) for each language configured in the Community Platform. This generates the actual localised .po and .json files to be packaged.
+
+The decision on which specific translation to include is in [`DDGC::DB::Result::Token::Language::auto_use`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Language.pm):
+
+```perl
+if ($best) {
+	$best = $first{$_} if $votes{$_} > $votes{$best->key};
+	$best = $first{$_} if $votes{$_} == $votes{$best->key}
+						&& $grade{$_} > $grade{$best->key};
+} else {
+	$best = $first{$_};
+}
+```
 
 ## [DuckDuck Go Publisher](https://github.com/duckduckgo/duckduckgo-publisher)
 
@@ -155,4 +167,4 @@ Wraps Locale::Simple scraper
 
 ### po2json
 
-Part of Locale::Simple - when is this run?
+Part of Locale::Simple - Invoked as part of locale packaging process in `DDGC::DB::Result::Token::Domain::Language::generate_po_for_locale_in_dir_as_with_fallback`
