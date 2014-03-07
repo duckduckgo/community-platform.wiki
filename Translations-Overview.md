@@ -2,13 +2,13 @@ See [The Mission](https://github.com/duckduckgo/duckduckgo/blob/master/lib/DDG/M
 
 # Components
 
-## Repository duckduckgo-publisher/share/core
+## Publisher duckduckgo-publisher/share/core
 
 Contains common elements between all sites (headers, footers, etc)
 
 <!-- **(Where is the css?)** -->
 
-## Repository  duckduckgo-publisher/share/site
+## Publisher duckduckgo-publisher/share/site
 
 Markup for individual sites. Tokens wrapped in calls: `l()`, `lp()` and so on to [Locale::Simple](https://metacpan.org/pod/Locale::Simple).
 
@@ -139,17 +139,24 @@ A very rough overview of the translation process:
 
 Invoked by `script/ddgc_update_locale_dist.pl` - the important part of this invokes [`DDGC::DB::Result::Token::Domain::generate_pos`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Domain.pm) which calls [`DDGC::DB::Result::Token::Domain::Language::generate_po_for_locale_in_dir_as_with_fallback`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Domain/Language.pm) for each language configured in the Community Platform. This generates the actual localised .po and .json files to be packaged.
 
-The decision on which specific translation to include is in [`DDGC::DB::Result::Token::Language::auto_use`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Language.pm):
+The decision on which specific individual translation to include is in [`DDGC::DB::Result::Token::Language::auto_use`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Token/Language.pm):
 
 ```perl
-if ($best) {
-	$best = $first{$_} if $votes{$_} > $votes{$best->key};
-	$best = $first{$_} if $votes{$_} == $votes{$best->key}
-						&& $grade{$_} > $grade{$best->key};
-} else {
-	$best = $first{$_};
-}
+	for (keys %first) {
+		if ($best) {
+			$best = $first{$_} if $votes{$_} > $votes{$best->key};
+			$best = $first{$_} if $votes{$_} == $votes{$best->key}
+								&& $grade{$_} > $grade{$best->key};
+		} else {
+			$best = $first{$_};
+		}
+	}
+	if ($best) {
+		$self->set_translation($best);
+		return $self->update;
+	}
 ```
+
 
 ## [DuckDuck Go Publisher](https://github.com/duckduckgo/duckduckgo-publisher)
 
@@ -164,7 +171,3 @@ Generates static pages for each locale - is this used?
 ### xbin/site_scraper.sh
 
 Wraps Locale::Simple scraper 
-
-### po2json
-
-Part of Locale::Simple - Invoked as part of locale packaging process in `DDGC::DB::Result::Token::Domain::Language::generate_po_for_locale_in_dir_as_with_fallback`
