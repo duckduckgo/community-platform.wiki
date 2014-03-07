@@ -1,4 +1,4 @@
-See [The Mission](https://github.com/duckduckgo/duckduckgo/blob/master/lib/DDG/Manual/Translation.pod) for rationale. This document describes workflow.
+See [The Mission](https://github.com/duckduckgo/duckduckgo/blob/master/lib/DDG/Manual/Translation.pod) for rationale and technical background. This document describes the basic workflow.
 
 # Components
 
@@ -41,11 +41,17 @@ The domain keys you need to provide as an argument can be seen on the [DDGC Tran
 
 ## Tokenisation
 
-This is a manual process in which text elements of a site are split up into tokens. The source of the sites is then scraped (by ?) and po files containing scraped tokens are uploaded to the community platform and added to the database.
+This is a manual process in which text elements of a site are split up into tokens. The source of the sites is then scraped and po files containing scraped tokens are uploaded to the community platform and added to the database.
 
 ## Scraping
 
+[Locale::Simple](https://metacpan.org/pod/Locale::Simple) ships with locale_simple_scraper. DuckDuckGo Publisher includes `xbin/site_scraper.sh` which wraps this to scrape the tokens for a given site.
 
+## Uploading
+
+Gettext (.po) files are uploaded for a given site are uploaded to the community platform by the DuckPAN tool, e.g. `duckpan poupload dontbubbleus.po`.
+
+<!-- Is this process destructive? -->
 
 ## Translation
 
@@ -60,58 +66,58 @@ Packages are created from the community platform and integrated into DuckPAN in 
 A very rough overview of the translation process:
 
 ```
-      .------------.
-      | New domain |
-      | and texts  |
-      '------------'
-             |
-     Manual separation
-         of tokens    
-             |
-             v
-         .------.
-         | Site |
-         | Code |
-         '------'
-             |
-          Scraper
-             |
-             v
-       .-----------.
-       |   Tokens   |
-       | (po files) |
-       '-----------'
-             |
-      duckpan poupload
-             |
-             v
-       .-----------.
-       | Community |
-       | Platform  |
-       '-----------'
-      \o/    |      o 
-       |    Cool   /|\
-      / \Volunteers/ \
-             |
-             v
-     .--------------.
-     | Translations |
-     '--------------'
-             |
- ddgc_update_locale_dist.pl
-             |
-             v
-        .---------.
-        | DuckPAN |
-        '---------'
-             |
-          duckpan       
-   DDGC::Locale::$domain
-             |
-             v
-       .-----------.
-       | DDG Sites |
-       '-----------'
+               .------------.
+               | New domain |
+               | and texts  |
+               '------------'
+                      |
+              Manual separation
+                  of tokens    
+                      |
+                      v
+             .----------------.
+             | Publisher Site |
+             | tx files - l() |
+             '----------------'
+                      |               Publisher : xbin/site_scraper.sh      
+                   Scraper <----------Locale::Simper : locale_simple_scraper
+                      |
+                      v
+                .-----------.
+                |  Tokens   |
+                | (po file) |
+                '-----------'         - $ duckpan poupload newsite.po                          
+                      |               - Community platform -> Token domain management ->       
+               duckpan poupload<------        New token domain -> 'newsite'                    
+                      |               - Translate -> po manager -> compare with token domain ->
+                      v                       'newsite' -> Migrate this po to newsite          
+                .-----------.
+                | Community |
+                | Platform  |
+                '-----------'
+               \o/    |      o 
+                |    Cool   /|\
+               / \Volunteers/ \
+                      |
+                      v
+              .--------------.
+              | Translations |
+              '--------------'
+                      |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
+          ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
+                      |
+                      v
+                 .---------.
+                 | DuckPAN |
+                 '---------'
+                      |
+                   duckpan       
+            DDGC::Locale::$domain
+                      |
+                      v
+                .-----------.
+                | DDG Sites |
+                '-----------'
 ```
 
 # Scripts/Code - TBD
