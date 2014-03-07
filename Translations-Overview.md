@@ -16,9 +16,17 @@ Markup for individual sites. Tokens wrapped in calls: `l()`, `lp()` and so on to
 
 There also appears to be a [DDG::Translate](https://github.com/duckduckgo/duckduckgo-translate/) module to perform similar (based on Locale::Simple?) though this appears to be unused currently and is not in DuckPAN.
 
-### duck.co/translate/po/upload
+### Community platform duck.co/translate/po/upload
 
 Running `duckpan poupload` sends a named (source/English) po (token/domain) files here -> https://duck.co/translate/po for integration with the community platform translation system.
+
+### Community platform duck.co/admin/token
+
+Management of new token domains (sites from publisher repository)
+
+### Community platform https://duck.co/translate
+
+Volunteer contributed translations, admin functions to manage .po files and add notes to tokens.
 
 ## Locale dists
 
@@ -66,86 +74,85 @@ Packages are created from the community platform and integrated into DuckPAN in 
 A very rough overview of the translation process:
 
 ```
-               .------------.
-               | New domain |
-               | and texts  |
-               '------------'
-                      |
-              Manual separation
-                  of tokens    
-                      |
-                      v
-             .----------------.
-             | Publisher Site |
-             | tx files - l() |
-             '----------------'
-                      |               Publisher : xbin/site_scraper.sh      
-                   Scraper <----------Locale::Simper : locale_simple_scraper
-                      |
-                      v
-                .-----------.
-                |  Tokens   |
-                | (po file) |
-                '-----------'         - $ duckpan poupload newsite.po                          
-                      |               - Community platform -> Token domain management ->       
-               duckpan poupload<------        New token domain -> 'newsite'                    
-                      |               - Translate -> po manager -> compare with token domain ->
-                      v                       'newsite' -> Migrate this po to newsite          
-                .-----------.
-                | Community |
-                | Platform  |
-                '-----------'
-               \o/    |      o 
-                |    Cool   /|\
-               / \Volunteers/ \
-                      |
-                      v
-              .--------------.
-              | Translations |
-              '--------------'
-                      |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
-          ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
-                      |
-                      v
-                 .---------.
-                 | DuckPAN |
-                 '---------'
-                      |
-                   duckpan       
-            DDGC::Locale::$domain
-                      |
-                      v
-                .-----------.
-                | DDG Sites |
-                '-----------'
+        .------------.
+        | New domain |
+        | and texts  |
+        '------------'
+               |
+       Manual separation
+           of tokens    
+               |
+               v
+      .----------------.
+      | Publisher Site |
+      | tx files - l() |
+      '----------------'
+               |               Publisher : xbin/site_scraper.sh      
+            Scraper <----------Locale::Simper : locale_simple_scraper
+               |
+               v
+         .-----------.
+         |  Tokens   |
+         | (po file) |
+         '-----------'         - $ duckpan poupload newsite.po                          
+               |               - Community platform -> Token domain management ->       
+        duckpan poupload<------        New token domain -> 'newsite'                    
+               |               - Translate -> po manager -> compare with token domain ->
+               v                       'newsite' -> Migrate this po to newsite          
+         .-----------.                                     ^
+         | Community |                                     |
+         | Platform  |                                     |
+         '-----------'                                     |
+        \o/    |      o                                    |
+         |    Cool   /|\   How are new token domains *shown* in translation manager?        
+        / \Volunteers/ \   Will upload/import of a new .po delete any existing translations?
+               |
+               v
+       .--------------.
+       | Translations |
+       '--------------'
+               |                  ddgc@ddgc$ ~/live/script/ddgc_update_locale_dist.pl \
+   ddgc_update_locale_dist.pl<----           --domain=duckduckgo-whatisdnt             
+               |
+               v
+          .---------.
+          | DuckPAN |
+          '---------'
+               |
+            duckpan       
+     DDGC::Locale::$domain
+               |
+               v
+         .-----------.
+         | DDG Sites |
+         '-----------'
 ```
 
-# Scripts/Code - TBD
-community platform:
-## script/ddgc_translations_check.pl
+# Scripts/Code
 
+## Community platform
+<!-- ## script/ddgc_translations_check.pl
 ## script/ddgc_translations_imex.pl
+## script/ddgc_token_imex.pl -->
 
-## script/ddgc_token_imex.pl
-publisher:
-## bin/ddg_publisher
-Generates static pages for each locale, used?
-## xbin/site_scraper.sh
-Wraps Locale::Simple scraper 
-
-Locale::Simple
-## po2json 
-
-# Community platform
-
-## [DDGC::LocaleDist](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/LocaleDist.pm)
+### [DDGC::LocaleDist](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/LocaleDist.pm)
 
 Invoked by script/ddgc_update_locale_dist.pl
 
-## [duckduckgo-publisher](https://github.com/duckduckgo/duckduckgo-publisher)
+## [DuckDuck Go Publisher](https://github.com/duckduckgo/duckduckgo-publisher)
 
 Also requires `HTML::Packer` and `JavaScript::Value::Escape`
 
-https://github.com/duckduckgo/duckduckgo-translate
-
 <!-- `name_in_english => decode_base64('R2VybWFuIG9mIEdlcm1hbnk=')` - why? UTF-8 in source is well supported. JS problems? Perl problems? -->
+
+### bin/ddg_publisher
+
+Generates static pages for each locale - is this used?
+
+### xbin/site_scraper.sh
+
+Wraps Locale::Simple scraper 
+
+### po2json
+
+Part of Locale::Simple - when is this run?
