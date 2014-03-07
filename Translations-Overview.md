@@ -41,7 +41,7 @@ To update the [DDGC::Locale::DuckduckgoWhatisdnt](http://duckpan.org/perldoc/DDG
 
 `$ script/ddgc_update_locale_dist.pl --domain=duckduckgo-whatisdnt`
 
-The domain keys you need to provide as an argument can be seen on the [DDGC Translate index page](https://duck.co/translate).
+The token domain 'keys' you need to provide as an argument can be seen on the [DDGC Translate index page](https://duck.co/translate) or in the "Token domain management" admin page.
 
 # Phases
 
