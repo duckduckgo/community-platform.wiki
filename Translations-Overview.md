@@ -71,7 +71,7 @@ Packages are created from the community platform and integrated into DuckPAN in 
 
 # Data flow
 
-A very rough overview of the translation process:
+A very rough overview of the translation process ([diagram asciio file](http://jbrt.org/ddg/translation.asciio)):
 
 ```
          .------------.
@@ -96,10 +96,10 @@ A very rough overview of the translation process:
           | (po file) |
           '-----------'         - $ duckpan poupload newsite.po                          
                 |               - Community platform -> Token domain management ->       
-         duckpan poupload<------        New token domain -> 'newsite'                    
-                |               - Translate -> po manager -> compare with token domain ->
+         duckpan poupload               New token domain -> 'newsite'                    
+                |<--------------- Translate -> po manager -> compare with token domain ->
                 v                       'newsite' -> Migrate this po to newsite          
-          .-----------.
+          .-----------.         - Last step merges new translations with domain          
           | Community |
           | Platform  |
           '-----------'
