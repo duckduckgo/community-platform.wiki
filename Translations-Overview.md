@@ -79,14 +79,16 @@ A very rough overview of the translation process ([diagram asciio file](http://j
          | and texts  |
          '------------'
                 |
-        Manual separation
-            of tokens    
+        Manual separation                     .-----------.
+            of tokens                         | Live site |
+                |                             '-----------'
+                v                                   ^
+       .----------------.                           |
+       | Publisher Site |                duckduckgo-publisher: 
+       | tx files - l() |----------------$ dzil release        
+       '----------------'                $ bin/ddg_publisher(?)
                 |
-                v
-       .----------------.
-       | Publisher Site |
-       | tx files - l() |
-       '----------------'
+                |
                 |               Publisher : xbin/site_scraper.sh      
              Scraper <----------Locale::Simper : locale_simple_scraper
                 |
@@ -171,7 +173,7 @@ Also requires `HTML::Packer` and `JavaScript::Value::Escape`
 
 ### bin/ddg_publisher
 
-Generates static pages for each locale. Wraps [`DDG::App::Publisher`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/App/Publisher.pm)
+Generates static pages for each locale. Wraps [`DDG::App::Publisher`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/App/Publisher.pm).
 
 ### xbin/site_scraper.sh
 
