@@ -93,13 +93,13 @@ A very rough overview of the translation process ([diagram asciio file](http://j
                 v
           .-----------.
           |  Tokens   |
-          | (po file) |
-          '-----------'         - $ duckpan poupload newsite.po                          
-                |               - Community platform -> Token domain management ->       
-         duckpan poupload               New token domain -> 'newsite'                    
-                |<--------------- Translate -> po manager -> compare with token domain ->
-                v                       'newsite' -> Migrate this po to newsite          
-          .-----------.         - Last step merges new translations with domain          
+          | (po file) |        - $ duckpan poupload newsite.po                          
+          '-----------'        - Community platform -> Token domain management ->       
+                |                      New token domain -> 'newsite'                    
+         duckpan poupload<------ Translate -> po manager -> compare with token domain ->
+                |                      'newsite' -> Migrate this po to newsite          
+                v              - Last step merges new translations with domain          
+          .-----------.
           | Community |
           | Platform  |
           '-----------'
