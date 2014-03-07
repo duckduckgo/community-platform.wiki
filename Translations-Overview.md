@@ -167,10 +167,18 @@ Also requires `HTML::Packer` and `JavaScript::Value::Escape`
 
 <!-- `name_in_english => decode_base64('R2VybWFuIG9mIEdlcm1hbnk=')` - why? UTF-8 in source is well supported. JS problems? Perl problems? -->
 
+### 
+
 ### bin/ddg_publisher
 
-Generates static pages for each locale - is this used?
+Generates static pages for each locale. Wraps [`DDG::App::Publisher`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/App/Publisher.pm)
 
 ### xbin/site_scraper.sh
 
-Wraps Locale::Simple scraper 
+Wraps Locale::Simple scraper to generate tags for core files and a given site. Takes a single parameter, the domain to generate a po file for.
+
+```
+$ xbin/site_scraper.sh dontbubbleus > dontbubbleus.po
+$ file dontbubbleus.po                               
+dontbubbleus.po: GNU gettext message catalogue, ASCII text, with very long lines
+```
