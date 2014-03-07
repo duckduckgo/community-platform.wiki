@@ -43,6 +43,10 @@ The domain keys you need to provide as an argument can be seen on the [DDGC Tran
 
 This is a manual process in which text elements of a site are split up into tokens. The source of the sites is then scraped (by ?) and po files containing scraped tokens are uploaded to the community platform and added to the database.
 
+## Scraping
+
+
+
 ## Translation
 
 Tokens are made available from the translation interface and are translated by volunteers.
@@ -111,14 +115,20 @@ A very rough overview of the translation process:
 ```
 
 # Scripts/Code - TBD
-
+community platform:
 ## script/ddgc_translations_check.pl
 
 ## script/ddgc_translations_imex.pl
 
 ## script/ddgc_token_imex.pl
+publisher:
+## bin/ddg_publisher
+Generates static pages for each locale, used?
+## xbin/site_scraper.sh
+Wraps Locale::Simple scraper 
 
-## po2json
+Locale::Simple
+## po2json 
 
 # Community platform
 
