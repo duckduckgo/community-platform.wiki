@@ -22,7 +22,7 @@ Running `duckpan poupload` sends a named (source/English) po (token/domain) file
 
 Management of new token domains (sites from publisher repository)
 
-## Community platform https://duck.co/translate
+## Community platform duck.co/translate
 
 Volunteer contributed translations, admin functions to manage .po files and add notes to tokens.
 
