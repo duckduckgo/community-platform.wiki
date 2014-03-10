@@ -18,6 +18,10 @@ There also appears to be a [DDG::Translate](https://github.com/duckduckgo/duckdu
 
 Running `duckpan poupload` sends a named (source/English) po (token/domain) files here -> https://duck.co/translate/po for integration with the community platform translation system.
 
+## Community platform duck.co/translate/po
+
+Import / merge uploaded tokens with an existing token domain.
+
 ## Community platform duck.co/admin/token
 
 Management of new token domains (sites from publisher repository)
