@@ -184,3 +184,29 @@ $ xbin/site_scraper.sh dontbubbleus > dontbubbleus.po
 $ file dontbubbleus.po                               
 dontbubbleus.po: GNU gettext message catalogue, ASCII text, with very long lines
 ```
+
+### [App::DuckPAN::WebPublisher](https://github.com/duckduckgo/p5-app-duckpan/blob/master/lib/App/DuckPAN/WebPublisher.pm)
+
+When `duckpan publisher` is invoked, an instance of `App::DuckPAN::WebPublisher` is created (via [App::DuckPAN::Cmd::Publisher](https://github.com/duckduckgo/p5-app-duckpan/blob/master/lib/App/DuckPAN/WebPublisher.pm)) to serve each of the sites present in the current Publisher repository.
+
+This is a pre-defined list of sites which would need to be expanded to accommodate new web properties.
+
+At the top of sites like whatisdnt.com, there is a language selection drop-down composed of links to $site/?kad=$locale, e.g.:
+
+```html
+				<li><a href="/?kad=ar_EG">
+					العربية - مصر
+				</a></li>
+```
+
+These are generated in the [header.tx](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/share/site/whatisdnt/header.tx) file for each site for each locale with > 95% translation coverage. This is ascertained by querying an instance of `DDGC::Locale::$site`, in this case `DDGC::Locale::DuckduckgoWhatisdnt`.
+
+The Locale module is configure inside the site's config module, like in [`DDG::Publisher::Site::Whatisdnt`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/Site/Whatisdnt.pm):
+
+```perl
+sub locale_package { 'DDGC::Locale::DuckduckgoWhatisdnt' }
+sub locale_dist { 'DDGC-Locale-DuckduckgoWhatisdnt' }
+sub locale_domain { 'duckduckgo-whatisdnt' }
+```
+
+These are added to the instance in [`DDG::Publisher::SiteRole`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/SiteRole.pm). 
