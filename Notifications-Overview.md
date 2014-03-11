@@ -1,0 +1,204 @@
+[You don't want to read this yet...](https://duckduckgo.com/)
+
+[ORM Says](http://jbrt.org/ddg/notification_query.sql.txt)
+
+DB Says:
+
+```
+ddgc=# \d user_notification
+                                            Table "public.user_notification"
+           Column           |           Type           |                           Modifiers                            
+----------------------------+--------------------------+----------------------------------------------------------------
+ id                         | integer                  | not null default nextval('user_notification_id_seq'::regclass)
+ users_id                   | bigint                   | not null
+ user_notification_group_id | bigint                   | not null
+ context_id                 | bigint                   | 
+ cycle                      | integer                  | not null
+ xmpp                       | integer                  | not null default 0
+ cycle_time                 | timestamp with time zone | 
+ last_check                 | timestamp with time zone | not null
+ created                    | timestamp with time zone | not null
+
+ddgc=# \d user_notification_group
+                                        Table "public.user_notification_group"
+       Column       |           Type           |                              Modifiers                               
+--------------------+--------------------------+----------------------------------------------------------------------
+ id                 | integer                  | not null default nextval('user_notification_group_id_seq'::regclass)
+ type               | text                     | not null
+ context            | text                     | not null
+ with_context_id    | integer                  | not null
+ group_context      | text                     | 
+ sub_context        | text                     | not null
+ action             | text                     | not null
+ priority           | integer                  | not null
+ filter_by_language | integer                  | not null
+ email_has_content  | integer                  | not null default 1
+ data               | text                     | not null default '{}'::text
+ created            | timestamp with time zone | not null
+
+ddgc=# \d event              
+                                    Table "public.event"
+   Column   |           Type           |                     Modifiers                      
+------------+--------------------------+----------------------------------------------------
+ id         | integer                  | not null default nextval('event_id_seq'::regclass)
+ users_id   | bigint                   | 
+ action     | text                     | not null
+ context    | text                     | not null
+ context_id | bigint                   | not null
+ notified   | integer                  | not null default 0
+ data       | text                     | 
+ created    | timestamp with time zone | not null
+ updated    | timestamp with time zone | not null
+ nid        | integer                  | not null
+ pid        | integer                  | not null
+
+ddgc=# \d event_notification
+                                            Table "public.event_notification"
+           Column            |           Type           |                            Modifiers                            
+-----------------------------+--------------------------+-----------------------------------------------------------------
+ id                          | integer                  | not null default nextval('event_notification_id_seq'::regclass)
+ event_id                    | bigint                   | not null
+ sent                        | integer                  | not null default 0
+ event_notification_group_id | bigint                   | not null
+ user_notification_id        | bigint                   | not null
+ created                     | timestamp with time zone | not null
+
+ddgc=# \d event_notification_group
+                                            Table "public.event_notification_group"
+           Column           |           Type           |                               Modifiers                               
+----------------------------+--------------------------+-----------------------------------------------------------------------
+ id                         | integer                  | not null default nextval('event_notification_group_id_seq'::regclass)
+ user_notification_group_id | bigint                   | not null
+ group_context_id           | bigint                   | not null
+ data                       | text                     | not null default '{}'::text
+ created                    | timestamp with time zone | not null
+
+ddgc=# \d event_relate            
+                                    Table "public.event_relate"
+   Column   |           Type           |                         Modifiers                         
+------------+--------------------------+-----------------------------------------------------------
+ id         | integer                  | not null default nextval('event_relate_id_seq'::regclass)
+ event_id   | bigint                   | not null
+ context    | text                     | not null
+ context_id | bigint                   | not null
+ created    | timestamp with time zone | not null
+
+```
+
+I say:
+
+```
+ ? 
+\o/
+ | 
+/ \
+```
+
+# Notification Retrieval
+
+[`DDGC::DB::Result::User::undone_notifications`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User.pm):
+
+```perl
+sub undone_notifications {
+	my ( $self, $limit ) = @_;
+	$self->schema->resultset('Event::Notification::Group')->prefetch_all->search_rs({
+		'user_notification.users_id' => $self->id,
+	},{
+		order_by => { -desc => 'event_notifications.created' },
+		cache_for => 45,
+		$limit ? ( rows => $limit ) : (),
+	});
+}
+```
+
+[`DDGC::DB::ResultSet::Event::Notification::Group::prefetch_all`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/ResultSet/Event/Notification/Group.pm):
+
+```perl
+sub prefetch_all {
+  my ( $self ) = @_;
+  $self->search_rs({},{
+    prefetch => [qw( user_notification_group ),{
+      event_notifications => [qw( user_notification ),{
+        event => [qw( user ),{
+          %{$self->prefetch_context_config('DDGC::DB::Result::Event')},
+          event_relates => $self->prefetch_context_config('DDGC::DB::Result::Event::Relate'),
+        }],
+      }],
+    }],
+  });
+}
+```
+
+[`DDGC::DB::Base::ResultSet::prefetch_context_config`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Base/ResultSet.pm):
+
+```perl
+sub prefetch_context_config {
+  my ( $self, $result_class, %opts ) = @_;
+  $result_class = $self->result_class unless defined $result_class;
+  my %prefetch = map {
+    defined $result_class->context_config(%opts)->{$_}->{prefetch} && $_ ne $result_class
+      ? (
+        $result_class->context_config(%opts)->{$_}->{relation} => $result_class->context_config(%opts)->{$_}->{prefetch}
+      ) : ()
+  } keys %{$self->result_class->context_config};
+  return \%prefetch;
+}
+```
+
+[DDGC::DB::Base::Result::context_config](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Base/Result.pm):
+
+```perl
+sub context_config {
+	my ( $class, %opts ) = @_;
+
+{
+	'DDGC::DB::Result::Comment' => {
+		relation => 'comment',
+		prefetch => [qw( user parent ),(
+			$opts{comment_prefetch}
+				? ($opts{comment_prefetch})
+				: ()
+		)],
+	},
+	'DDGC::DB::Result::Event' => {
+		relation => 'event',	
+	},
+	'DDGC::DB::Result::Thread' => {
+		relation => 'thread',
+		prefetch => [qw( user comment )],
+	},
+	'DDGC::DB::Result::Token' => {
+		relation => 'token',
+		prefetch => [qw( token_domain )],
+	},
+	'DDGC::DB::Result::Token::Language' => {
+		relation => 'token_language',
+		prefetch => [{
+      token => [qw( token_domain )],
+      token_domain_language => [qw( token_domain language )],
+      token_language_translations => [qw( user )]
+    }],
+	},
+	'DDGC::DB::Result::Token::Domain::Language' => {
+		relation => 'token_domain_language',
+		prefetch => [qw( token_domain language )],
+	},
+	'DDGC::DB::Result::User::Blog' => {
+		relation => 'user_blog',
+		prefetch => [qw( user )],
+	},
+	'DDGC::DB::Result::Token::Language::Translation::Vote' => {
+		relation => 'token_language_translation_vote',
+		prefetch => [qw( user ),{
+			token_language_translation => [qw( user ),{
+				token_language => {
+		      token => [qw( token_domain )],
+		      token_domain_language => [qw( token_domain language )],
+		    }
+			}]
+		}],
+	},
+}
+
+}
+```
