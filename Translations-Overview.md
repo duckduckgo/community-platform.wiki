@@ -191,12 +191,12 @@ When `duckpan publisher` is invoked, an instance of `App::DuckPAN::WebPublisher`
 
 This is a pre-defined list of sites which would need to be expanded to accommodate new web properties.
 
-At the top of sites like whatisdnt.com, there is a language selection drop-down composed of links to $site/?kad=$locale, e.g.:
+At the top of sites like whatisdnt.com, there is a language selection drop-down composed of links to `/?kad=$locale`, e.g.:
 
 ```html
-				<li><a href="/?kad=ar_EG">
-					العربية - مصر
-				</a></li>
+	<li><a href="/?kad=ar_EG">
+		العربية - مصر
+	</a></li>
 ```
 
 These are generated in the [header.tx](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/share/site/whatisdnt/header.tx) file for each site for each locale with > 95% translation coverage. This is ascertained by querying an instance of `DDGC::Locale::$site`, in this case `DDGC::Locale::DuckduckgoWhatisdnt`.
@@ -209,4 +209,67 @@ sub locale_dist { 'DDGC-Locale-DuckduckgoWhatisdnt' }
 sub locale_domain { 'duckduckgo-whatisdnt' }
 ```
 
-These are added to the instance in [`DDG::Publisher::SiteRole`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/SiteRole.pm). 
+These are added to the instance in [`DDG::Publisher::SiteRole`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/SiteRole.pm).
+
+So, what happens when a link to a new locale is clicked?
+
+Requests are fulfilled by [App::DuckPAN::WebPublisher::request](https://github.com/duckduckgo/p5-app-duckpan/blob/master/lib/App/DuckPAN/WebPublisher.pm), first we set the default locale:
+
+```perl
+	my $locale = defined $ENV{DDG_LOCALE} ? $ENV{DDG_LOCALE} : 'en_US';
+```
+
+Then the port the request came in on is used to decide which site to serve, from a pre-populated hashref:
+
+```perl
+	my $site = $self->ports->{$request->port}->{site};
+	my $url = $self->ports->{$request->port}->{url};
+```
+
+Locale (`current_language`) is set if the `kad` parameter is set:
+
+```perl
+	$self->current_language($request->param('kad')) if $request->param('kad');
+```
+
+Normalise the url : request '/index' for '/' and strip any trailing slash:
+
+```perl
+	my $uri = $request->path_info eq '/' ? '/index' : $request->path_info;
+	$uri =~ s/\/$//;
+```
+
+In [`DDG::Publisher::SiteRole`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/SiteRole.pm), the `fullpath_files` call merges `fullpath_files` for all dirs with [`DirRole`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/DirRole.pm).
+
+Dirs with `DirRole` are made up of instances of [`DDG::Publisher::File`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/File.pm). This module takes care of rendering / retrieving file content.
+
+So, for the requested language we build a complete URI to the file and request it from fullpath_files in `SiteRole`, setting the response to its content if it exists.
+
+Failing that, a new request is generated for the requested resource (image, css etc?) and the response is set to that if successful.
+
+```perl
+	my $file = $uri.'/'.$self->current_language.'.html';
+
+	if (defined $site->fullpath_files->{$file}) {
+		print 'Request '.$request->path_info.' uses '.$file.' from DDG::Publisher...'."\n";
+		$body = $site->fullpath_files->{$file}->uncached_content;
+		$response->code("200");
+		$response->content_type('text/html');
+	} else {
+		my $res = $self->app->http->request(HTTP::Request->new(GET => $url.$request->request_uri));
+		if ($res->is_success) {
+			$body = $res->decoded_content;
+			$response->code($res->code);
+			$response->content_type($res->content_type);
+		} else {
+			$body = "GET ".$url.$request->request_uri.": ".$res->status_line;
+			warn $body, "\n";
+		}
+	}
+```
+
+This response is then returned. 
+
+#### Files
+
+There are a few components which come together to locate and generate a file for publishing.
