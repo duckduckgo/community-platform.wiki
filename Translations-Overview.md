@@ -243,7 +243,7 @@ In [`DDG::Publisher::SiteRole`](https://github.com/duckduckgo/duckduckgo-publish
 
 Dirs with `DirRole` are made up of instances of [`DDG::Publisher::File`](https://github.com/duckduckgo/duckduckgo-publisher/blob/master/lib/DDG/Publisher/File.pm). This module takes care of rendering / retrieving file content.
 
-So, for the requested language we build a complete URI to the file and request it from fullpath_files in `SiteRole`, setting the response to its content if it exists.
+So, for the requested language we build a complete URI to the file and request it from `fullpath_files` in `SiteRole`, setting the response to its content if it exists.
 
 Failing that, a new request is generated for the requested resource (image, css etc?) and the response is set to that if successful.
 
@@ -272,5 +272,31 @@ This response is then returned.
 
 #### Files
 
-There are a few components which come together to locate and generate a file for publishing.
+There are a few components which come together to locate and generate a file for publishing. The basic hierarchy is:
+
+```
+                        .----------------------.
+                        | DDG::Publisher::File |
+                        '----------------------'
+                                    ^
+                                    |
+                                Has Many
+                                    |
+           .--DDG::Publisher Roles--|--------.
+           |                        |        |
+           |  .----------.    .----------.   |
+           |  | SiteRole |    | DirRole  |<------.
+           |  '----------'    '----------'   |   |
+           |        ^                        |  Is A
+           '--------|------------------------'   |
+                    |                            |
+                   Is A        .-----------------------------------.
+                    |          | DDG::Publisher::Site::$SITE::Root |
+                    |          '-----------------------------------'
+                    |                            ^
+                    |                            |
+     .-----------------------------.           Has A
+     | DDG::Publisher::Site::$SITE |-------------'
+     '-----------------------------'
+```
 
