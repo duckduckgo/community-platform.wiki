@@ -272,7 +272,7 @@ This response is then returned.
 
 #### Files
 
-There are a few components which come together to locate and generate a file for publishing. The basic hierarchy is:
+There are a few components which come together to locate and generate a file for publishing. The basic hierarchy is ([publisherfiles.asciio](http://jbrt.org/ddg/publisherfiles.asciio)):
 
 ```
                         .----------------------.
