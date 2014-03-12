@@ -1,4 +1,4 @@
-Using [Devel::REPL](https://metacpan.org/pod/Devel::REPL), you can query the models like so (assuming you've run `re.pl` from your community-platform project directory):
+Using [Devel::REPL](https://metacpan.org/pod/Devel::REPL), you can query the models interactively like so (assuming you've run `re.pl` from your community-platform project directory):
 
 ```perl
 $ use lib 'lib';
