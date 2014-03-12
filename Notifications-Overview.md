@@ -202,3 +202,18 @@ sub context_config {
 
 }
 ```
+
+<!-- Expanding the initial query to include elements from configuration:
+
+```perl
+$self->search_rs({},{
+    prefetch => [qw( user_notification_group ),{
+      event_notifications => [qw( user_notification ),{
+        event => [qw( user ),{
+          relation => 'event',
+          event_relates => $self->prefetch_context_config('DDGC::DB::Result::Event::Relate'),
+        }],
+      }],
+    }],
+  });
+``` -->
