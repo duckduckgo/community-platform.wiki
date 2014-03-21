@@ -34,6 +34,8 @@ This is, in effect:
 
 So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to [`user_notification`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm) where we can finally filter on `user_notification.users_id`.
 
+
+
 # Brain dump below, docs above.
 
 [You don't want to read this yet...](https://duckduckgo.com/)
