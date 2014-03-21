@@ -32,7 +32,7 @@ This is, in effect:
     WHERE "user_notification"."users_id" = '1' 
 ```
 
-So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to `user_notification` where we can finally filter on [`user_notification.users_id`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm).
+So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to [`user_notification`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm) where we can finally filter on `user_notification.users_id`.
 
 # Brain dump below, docs above.
 
