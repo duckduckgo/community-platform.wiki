@@ -1,3 +1,27 @@
+# What is a notification?
+
+The following query is used to get the notification count seen in the user info at the top of the site:
+
+```sql
+SELECT COUNT( * ) 
+  FROM ( 
+    SELECT "me"."id" 
+      FROM "event_notification_group" "me" 
+      JOIN "user_notification_group" "user_notification_group" 
+        ON "user_notification_group"."id" = "me"."user_notification_group_id" 
+      LEFT JOIN "event_notification" "event_notifications" 
+        ON "event_notifications"."event_notification_group_id" = "me"."id" 
+      LEFT JOIN "user_notification" "user_notification" 
+        ON "user_notification"."id" = "event_notifications"."user_notification_id" 
+    WHERE "user_notification"."users_id" = '1' 
+    GROUP BY "me"."id"
+   ) "me"
+```
+
+
+
+# Brain dump below, docs above.
+
 [You don't want to read this yet...](https://duckduckgo.com/)
 
 [ORM Says](http://jbrt.org/ddg/notification_query.sql.txt)
@@ -82,6 +106,38 @@ ddgc=# \d event_relate
  context    | text                     | not null
  context_id | bigint                   | not null
  created    | timestamp with time zone | not null
+
+ddgc=# \d user_notification
+                                            Table "public.user_notification"
+           Column           |           Type           |                           Modifiers                            
+----------------------------+--------------------------+----------------------------------------------------------------
+ id                         | integer                  | not null default nextval('user_notification_id_seq'::regclass)
+ users_id                   | bigint                   | not null
+ user_notification_group_id | bigint                   | not null
+ context_id                 | bigint                   | 
+ cycle                      | integer                  | not null
+ xmpp                       | integer                  | not null default 0
+ cycle_time                 | timestamp with time zone | 
+ last_check                 | timestamp with time zone | not null
+ created                    | timestamp with time zone | not null
+
+ddgc=# \d user_notification_group
+                                        Table "public.user_notification_group"
+       Column       |           Type           |                              Modifiers                               
+--------------------+--------------------------+----------------------------------------------------------------------
+ id                 | integer                  | not null default nextval('user_notification_group_id_seq'::regclass)
+ type               | text                     | not null
+ context            | text                     | not null
+ with_context_id    | integer                  | not null
+ group_context      | text                     | 
+ sub_context        | text                     | not null
+ action             | text                     | not null
+ priority           | integer                  | not null
+ filter_by_language | integer                  | not null
+ email_has_content  | integer                  | not null default 1
+ data               | text                     | not null default '{}'::text
+ created            | timestamp with time zone | not null
+
 
 ```
 
