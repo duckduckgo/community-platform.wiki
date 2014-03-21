@@ -207,6 +207,113 @@ sub context_config {
 }
 ```
 
+Dumped expanded prefetch config:
+
+```perl
+prefetch => [
+   'user_notification_group',
+   { event_notifications => [
+     'user_notification',
+     { event => [
+       'user',
+       {
+         comment       => [
+                            'user',
+                            'parent'
+                          ],
+         event_relates => {
+                            comment       => [
+                                               'user',
+                                               'parent'
+                                             ],
+                            thread        => [
+                                               'user',
+                                               'comment'
+                                             ],
+                            token         => [ 'token_domain' ],
+                            token_domain_language
+                                          => [
+                                               'token_domain',
+                                               'language'
+                                             ],
+                            token_language
+                                          => [ {
+                                               token              => [ 'token_domain' ],
+                                               token_domain_language
+                                                                  => [
+                                                                       'token_domain',
+                                                                       'language'
+                                                                     ],
+                                                                 => [ 
+                                                                       'token_domain',
+                                                                       'language'
+                                                                     ],
+                                               token_language_translations
+                                                                  => [ 'user' ]
+                                             } ],
+                            token_language_translation_vote
+                                          => [
+                                               'user',
+                                               { token_language_translation => [
+                                                 'user',
+                                                 { token_language => {
+                                                   token         => [ 'token_domain' ],
+                                                   token_domain_language
+                                                                 => [
+                                                                      'token_domain',
+                                                                      'language'
+                                                                    ]
+                                                 } }
+                                               ] }
+                                             ],
+                            user_blog     => [ 'user' ]
+                          },
+         thread        => [
+                            'user',
+                            'comment'
+                          ],
+         token         => [ 'token_domain' ],
+         token_domain_language
+                       => [
+                            'token_domain',
+                            'language'
+                          ],
+         token_language
+                       => [ {
+                            token              => [ 'token_domain' ],
+                            token_domain_language
+                                               => [
+                                                    'token_domain',
+                                                    'language'
+                                                  ],
+                            token_language_translations
+                                               => [ 'user' ]
+                          } ],
+         token_language_translation_vote
+                       => [
+                            'user',
+                            { token_language_translation => [
+                              'user',
+                              { token_language => {
+                                token         => [ 'token_domain' ],
+                                token_domain_language
+                                              => [
+                                                   'token_domain',
+                                                   'language'
+                                                 ]
+                              } }
+                            ] }
+                          ],
+         user_blog     => [ 'user' ]
+       }
+     ] }
+   ] }
+ ],
+
+
+
+```
+
 <!-- Expanding the initial query to include elements from configuration:
 
 ```perl
