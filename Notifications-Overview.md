@@ -18,7 +18,21 @@ SELECT COUNT( * )
    ) "me"
 ```
 
+This is, in effect:
 
+```sql
+    SELECT count(distinct "me"."id")
+      FROM "event_notification_group" "me" 
+      JOIN "user_notification_group" "user_notification_group" 
+        ON "user_notification_group"."id" = "me"."user_notification_group_id" 
+      LEFT JOIN "event_notification" "event_notifications" 
+        ON "event_notifications"."event_notification_group_id" = "me"."id" 
+      LEFT JOIN "user_notification" "user_notification" 
+        ON "user_notification"."id" = "event_notifications"."user_notification_id" 
+    WHERE "user_notification"."users_id" = '1' 
+```
+
+So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to `user_notification` where we can finally filter on [`user_notification.users_id`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm).
 
 # Brain dump below, docs above.
 
