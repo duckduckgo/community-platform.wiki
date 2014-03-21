@@ -94,6 +94,10 @@ I say:
 / \
 ```
 
+ERD say:
+
+![](http://jbrt.org/ddg/schema.png)
+
 # Notification Retrieval
 
 [`DDGC::DB::Result::User::undone_notifications`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User.pm):
