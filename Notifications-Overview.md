@@ -34,7 +34,37 @@ This is, in effect:
 
 So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to [`user_notification`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm) where we can finally filter on `user_notification.users_id`.
 
+```
+                     .-User::Notification::Matrix------------------------------------------.
+  .------.           |  .--------------------.             .---------------------------.   |
+  | User |---has many-->| User::Notification |<--has many--| User::Notification::Group |   |
+  '------'           |  '--------------------'             '---------------------------'   |
+                     '-------------|-------------------------------------|-----------------'
+                                   |                                     |
+                                has many                              has many
+                                   |                                     |
+                                   v                                     v
+  .-------.             .---------------------.           .----------------------------.
+  | Event |--has many-->| Event::Notification |<-has many-| Event::Notification::Group |
+  '-------'             '---------------------'           '----------------------------'
+```
 
+## User Notification
+
+
+
+## User Notification Group
+
+
+
+## User Notification Matrix
+
+This is a [DBIx::Class view](https://metacpan.org/pod/DBIx::Class::ResultSource::View) which joins `user_notification` and `user_notification_group`.
+
+## ERD-ish
+
+
+## Context
 
 # Brain dump below, docs above.
 
