@@ -35,18 +35,41 @@ This is, in effect:
 So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to [`user_notification`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm) where we can finally filter on `user_notification.users_id`.
 
 ```
-                     .-User::Notification::Matrix------------------------------------------.
-  .------.           |  .--------------------.             .---------------------------.   |
-  | User |---has many-->| User::Notification |<--has many--| User::Notification::Group |   |
-  '------'           |  '--------------------'             '---------------------------'   |
-                     '-------------|-------------------------------------|-----------------'
-                                   |                                     |
-                                has many                              has many
-                                   |                                     |
-                                   v                                     v
-  .-------.             .---------------------.           .----------------------------.
-  | Event |--has many-->| Event::Notification |<-has many-| Event::Notification::Group |
-  '-------'             '---------------------'           '----------------------------'
+                             .-User::Notification::Matrix------------------------------------------.
+          .------.           |  .--------------------.             .---------------------------.   |
+          | User |---has many-->| User::Notification |<--has many--| User::Notification::Group |   |
+          '------'           |  '--------------------'             '---------------------------'   |
+                             '-------------|-------------------------------------|-----------------'
+                                           |                                     |
+                                        has many                              has many
+                                           |                                     |
+                                           v                                     v
+          .-------.             .---------------------.           .----------------------------.
+          | Event |--has many-->| Event::Notification |<-has many-| Event::Notification::Group |
+          '-------'             '---------------------'           '----------------------------'
+              |
+           has many
+              |
+              v
+      .---------------.
+      | Event::Relate |----------.
+      '---------------'          |
+                DDGC::DB::Role::HasContext        
+                 ->get_context_obj                
+                                                  
+                Role included by                  
+                DDGC::DB::Base::Result            
+                 ->add_context_relations_role     
+                                                  
+                Added to classes by               
+                __PACKAGE__->add_context_relations
+                                 |
+                                 v
+   .----------------------------------------------------------.
+   | DDGC Contribution Instance                               |
+   | (e.g. DDGC::DB::Result::Comment, DDGC::DB::Result::Idea) |
+   | See: select distinct context from event_relate;          |
+   '----------------------------------------------------------'
 ```
 
 ## Event Notification
@@ -71,6 +94,7 @@ This is a [DBIx::Class view](https://metacpan.org/pod/DBIx::Class::ResultSource:
 
 # Context
 
+# Creating a new notification
 
 # Brain dump below, docs above.
 
