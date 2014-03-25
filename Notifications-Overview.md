@@ -74,13 +74,11 @@ So at the top level a notification (what we're counting) consists of unique [`ev
 
 ## Event Notification
 
-The existence / completion of a notification depends on its presence in this table. 
+The existence / completion of a notification depends on its presence in this table.  New posts, votes, ideas and other contributions will create an entry in this table, marking notification done deletes them.
 
 ## User Notification
 
 While the Event Notification table stores notifiable events, to receive the notification, a subscription (follow) to the event or event type has to exist in this table.
-
-New posts, votes, ideas and other contributions will create an entry in this table.
 
 ## Event Notification Group
 
