@@ -86,7 +86,38 @@ While the Event Notification table stores notifiable events, to receive the noti
 
 ## User Notification Group
 
+This is a table which lists the relationships between contexts:
 
+```
+ddgc=# select context, group_context, sub_context from public.user_notification_group;
+                    context                     |                 group_context                  |                     sub_context                      
+------------------------------------------------+------------------------------------------------+------------------------------------------------------
+ DDGC::DB::Result::Comment                      | DDGC::DB::Result::Comment                      | DDGC::DB::Result::Comment
+ DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::Comment
+ DDGC::DB::Result::User::Report                 |                                                | 
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | 
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | 
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea::Vote
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea::Vote
+ DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::User::Blog                   | 
+ DDGC::DB::Result::Comment                      |                                                | 
+ DDGC::DB::Result::Idea                         |                                                | 
+ DDGC::DB::Result::Thread                       |                                                | 
+ DDGC::DB::Result::Token                        | DDGC::DB::Result::Token::Domain                | 
+ DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Thread                       | DDGC::DB::Result::Thread                       | 
+ DDGC::DB::Result::User::Blog                   | DDGC::DB::Result::User::Blog                   | 
+ DDGC::DB::Result::Token::Language              | DDGC::DB::Result::Token::Language              | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Token::Domain::Language      | DDGC::DB::Result::Token::Domain::Language      | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Token::Language::Translation | DDGC::DB::Result::Token::Domain::Language      | 
+ DDGC::DB::Result::Thread                       | DDGC::DB::Result::Thread                       | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Thread                       | DDGC::DB::Result::Thread                       | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | DDGC::DB::Result::Comment
+ DDGC::DB::Result::Token::Language::Translation | DDGC::DB::Result::Token::Language::Translation | DDGC::DB::Result::Token::Language::Translation::Vote
+ DDGC::DB::Result::Idea                         | DDGC::DB::Result::Idea                         | 
+(24 rows)
+```
 
 ## User Notification Matrix
 
