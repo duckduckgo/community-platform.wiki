@@ -74,7 +74,7 @@ So at the top level a notification (what we're counting) consists of unique [`ev
 
 ## Event Notification
 
-
+The existence / completion of a notification depends on its presence in this table. 
 
 ## Event Notification Group
 
@@ -82,7 +82,7 @@ So at the top level a notification (what we're counting) consists of unique [`ev
 
 ## User Notification
 
-
+While the Event Notification table stores notifiable events, to receive the notification, a subscription (follow) to the event or event type has to exist in this table.
 
 ## User Notification Group
 
@@ -129,6 +129,12 @@ ddgc=# select * from event_relate where event_id = 985;
  3142 |      985 | DDGC::DB::Result::Token::Language::Translation |          1 | 2014-03-21 10:26:33+00
 
 ```
+
+## Done / Undone notifications
+
+In [`DDGC::Web::Controller::My::Notifications`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/Web/Controller/My/Notifications.pm) we can see the queries which retrieve undone notifications or mark notifications done.
+
+
 
 # Context
 
