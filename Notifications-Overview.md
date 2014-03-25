@@ -66,7 +66,7 @@ So at the top level a notification (what we're counting) consists of unique [`ev
                                  |
                                  v
    .----------------------------------------------------------.
-   | DDGC Contribution Instance                               |
+   | DDGC Contribution Type Object Instance                   |
    | (e.g. DDGC::DB::Result::Comment, DDGC::DB::Result::Idea) |
    | See: select distinct context from event_relate;          |
    '----------------------------------------------------------'
@@ -91,6 +91,44 @@ So at the top level a notification (what we're counting) consists of unique [`ev
 ## User Notification Matrix
 
 This is a [DBIx::Class view](https://metacpan.org/pod/DBIx::Class::ResultSource::View) which joins `user_notification` and `user_notification_group`.
+
+## Event Relate
+
+This appears to relate an event to its full context, e.g. linking a Comment to a Blog post:
+
+```
+ddgc=# select * from event where id = 1795;
+  id  | users_id | action |          context          | context_id | notified | data |        created         |        updated         | nid | pid  
+------+----------+--------+---------------------------+------------+----------+------+------------------------+------------------------+-----+------
+ 1795 |        3 | create | DDGC::DB::Result::Comment |       1060 |        1 |      | 2014-03-21 10:27:08+00 | 2014-03-21 10:28:18+00 |   1 | 3437
+
+ddgc=# select * from event_relate where event_id = 1795;
+  id  | event_id |           context            | context_id |        created         
+------+----------+------------------------------+------------+------------------------
+ 4483 |     1795 | DDGC::DB::Result::Comment    |       1059 | 2014-03-21 10:27:08+00
+ 4484 |     1795 | DDGC::DB::Result::User::Blog |         28 | 2014-03-21 10:27:08+00
+(2 rows)
+```
+
+Or a translation vote to a translation, token, language etc.:
+
+```
+ddgc=# select * from event where id = 985;                            
+ id  | users_id | action |                       context                        | context_id | notified | data |        created         |        updated         | nid | pid  
+-----+----------+--------+------------------------------------------------------+------------+----------+------+------------------------+------------------------+-----+------
+ 985 |        2 | create | DDGC::DB::Result::Token::Language::Translation::Vote |          1 |        1 |      | 2014-03-21 10:26:33+00 | 2014-03-21 10:28:00+00 |   1 | 3437
+(1 row)
+
+ddgc=# select * from event_relate where event_id = 985;
+  id  | event_id |                    context                     | context_id |        created         
+------+----------+------------------------------------------------+------------+------------------------
+ 3138 |      985 | DDGC::DB::Result::Token::Domain                |          2 | 2014-03-21 10:26:33+00
+ 3139 |      985 | DDGC::DB::Result::Language                     |         15 | 2014-03-21 10:26:33+00
+ 3140 |      985 | DDGC::DB::Result::Token                        |        241 | 2014-03-21 10:26:33+00
+ 3141 |      985 | DDGC::DB::Result::Token::Language              |       1117 | 2014-03-21 10:26:33+00
+ 3142 |      985 | DDGC::DB::Result::Token::Language::Translation |          1 | 2014-03-21 10:26:33+00
+
+```
 
 # Context
 
