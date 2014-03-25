@@ -49,6 +49,14 @@ So at the top level a notification (what we're counting) consists of unique [`ev
   '-------'             '---------------------'           '----------------------------'
 ```
 
+## Event Notification
+
+
+
+## Event Notification Group
+
+
+
 ## User Notification
 
 
@@ -61,10 +69,8 @@ So at the top level a notification (what we're counting) consists of unique [`ev
 
 This is a [DBIx::Class view](https://metacpan.org/pod/DBIx::Class::ResultSource::View) which joins `user_notification` and `user_notification_group`.
 
-## ERD-ish
+# Context
 
-
-## Context
 
 # Brain dump below, docs above.
 
