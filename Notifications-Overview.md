@@ -32,6 +32,20 @@ This is, in effect:
     WHERE "user_notification"."users_id" = '1' 
 ```
 
+We can remove the informational table user_notification_group from this query:
+
+```sql
+    SELECT count(distinct "me"."id")
+      FROM "event_notification_group" "me" 
+      LEFT JOIN "event_notification" "event_notifications" 
+        ON "event_notifications"."event_notification_group_id" = "me"."id" 
+      LEFT JOIN "user_notification" "user_notification" 
+        ON "user_notification"."id" = "event_notifications"."user_notification_id" 
+    WHERE "user_notification"."users_id" = '3';
+```
+
+This is the minimal query which will return a correct notification count.
+
 So at the top level a notification (what we're counting) consists of unique [`event_notification_group`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/Event/Notification/Group.pm) entries with a set of chained joins down to [`user_notification`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/DB/Result/User/Notification.pm) where we can finally filter on `user_notification.users_id`.
 
 ```
@@ -82,11 +96,20 @@ While the Event Notification table stores notifiable events, to receive the noti
 
 ## Event Notification Group
 
-...
+
 
 ## User Notification Group
 
 This is a table which lists the relationships between contexts:
+
+```perl
+# Context ContextID SubContext  Target
+#-------------------------------------------------
+# Y     X     Z     Changed/New Z on Y #X
+# Y     X           Changes on Y #X
+# Y                 Changes on any Y or Changed/New Y
+# Y           Z     New Z on any Y
+```
 
 ```
 ddgc=# select context, group_context, sub_context from public.user_notification_group;
@@ -167,7 +190,11 @@ In [`DDGC::Web::Controller::My::Notifications`](https://github.com/duckduckgo/co
 
 # Context
 
+A complete context describes the notifiable event, e.g. replies to a specific Comment which belongs to a specific Idea or a vote on a specific translation which belongs to a specific language and token domain.
+
 # Creating a new notification
+
+Creation of a brand new notifiable action requires deciding on the Context this notification belongs in. This could be a brand new context, or a new combination of existing ones.
 
 # ======= Brain dump below, docs above. =======
 
