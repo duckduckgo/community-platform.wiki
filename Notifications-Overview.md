@@ -86,6 +86,10 @@ So at the top level a notification (what we're counting) consists of unique [`ev
    '----------------------------------------------------------'
 ```
 
+## Event
+
+Every user action which creates or updates a comment, translation, vote etc. will have an entry in this table.
+
 ## Event Notification
 
 The existence / completion of a notification depends on its presence in this table.  New posts, votes, ideas and other contributions will create an entry in this table, marking notification done deletes them.
@@ -191,6 +195,12 @@ ddgc=# select * from event_relate where event_id = 985;
 In [`DDGC::Web::Controller::My::Notifications`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/Web/Controller/My/Notifications.pm) we can see the queries which retrieve undone notifications or mark notifications done.
 
 ## Data Flow
+
+We can infer quite a bit from generating new events and taking a look at the changes in certain tables (though we will take a look at the code behind this to confirm the findings)
+
+<!-- This is going to be long and messy -->
+
+We have two users who will interact here for the purposes of generating events, TestOne (id 1) and TestTwo (id 3).
 
 
 
