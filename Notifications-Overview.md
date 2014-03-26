@@ -96,7 +96,9 @@ While the Event Notification table stores notifiable events, to receive the noti
 
 ## Event Notification Group
 
+<!-- I really don't know. Been banging my head against this for days - it appears to create an event type which is a combination of User Notification Group and User -->
 
+This is an Event Notification type, e.g. if you have a Forum post entitled "Hello", a direct response to this will create a new 'Event Notification Group' entry and all new events of that type will link to this entry (new Event Notifications will be created which link to this Event Notification Group entry).
 
 ## User Notification Group
 
@@ -188,13 +190,27 @@ ddgc=# select * from event_relate where event_id = 985;
 
 In [`DDGC::Web::Controller::My::Notifications`](https://github.com/duckduckgo/community-platform/blob/master/lib/DDGC/Web/Controller/My/Notifications.pm) we can see the queries which retrieve undone notifications or mark notifications done.
 
+## Data Flow
+
+
+
 # Context
 
 A complete context describes the notifiable event, e.g. replies to a specific Comment which belongs to a specific Idea or a vote on a specific translation which belongs to a specific language and token domain.
 
-# Creating a new notification
+# Creating a new notification type
 
 Creation of a brand new notifiable action requires deciding on the Context this notification belongs in. This could be a brand new context, or a new combination of existing ones.
+
+
+
+
+
+
+
+
+
+
 
 # ======= Brain dump below, docs above. =======
 
