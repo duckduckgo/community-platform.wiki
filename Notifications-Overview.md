@@ -295,6 +295,16 @@ As you can see, this has a user_notification_id which matches the Comment subscr
 
 ![TestTwo Notification Screenshot](http://jbrt.org/ddg/notification_testtwo.png)
 
+There's also a Event Notification Group entry which links the event back to its full Context (the User Notification Group id tells us it's a `DDGC::DB::Result::Comment`, Group Context id tells us the entry in the comment table we replied to, the followed comment (though there are other paths to this info, is this a quicker denormalised way to get at it?)
+
+```
+ddgc=# select * from event_notification_group where id = 545;          
+ id  | user_notification_group_id | group_context_id | data |        created         
+-----+----------------------------+------------------+------+------------------------
+ 545 |                          1 |             1258 | {}   | 2014-03-27 16:48:23+00
+(1 row)
+```
+
 
 # Context
 
