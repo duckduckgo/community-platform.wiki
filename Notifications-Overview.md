@@ -259,7 +259,42 @@ And you can see in the context_id field of the user_notification query above tha
 
 And as we would expect from this, the thread and comment show up in our "Following" page for user TestTwo:
 
-![Following screenshot](http://jbrt.org/ddg/notifications_following.png)
+![Following screenshot TestTwo](http://jbrt.org/ddg/notifications_following.png)
+
+So now that we are subscribed to this page, let's create a notification. Along comes user TestOne and responds "Hey there!", how do our event table counts look now?
+
+```
+event_notification: 2433
+event_notification_group: 545
+user_notification: 1830
+```
+
+Well we know right off that the User Notification table will have a new entry as user TestOne is now subscribed to replies to the comment "Hey there!":
+
+```
+ddgc=# select * from user_notification order by id desc limit 1;                                                                                                                                                
+  id  | users_id | user_notification_group_id | context_id | cycle | xmpp | cycle_time |       last_check       |        created         
+------+----------+----------------------------+------------+-------+------+------------+------------------------+------------------------
+ 1838 |        1 |                          1 |       1259 |     2 |    0 |            | 2014-03-27 16:48:23+00 | 2014-03-27 16:48:23+00
+(1 row)
+```
+
+![Following screenshot TestOne](http://jbrt.org/ddg/notification_follow2.png)
+
+We also have a new event_notification:
+
+```
+ddgc=# select * from event_notification order by id desc limit 1;                                                                                                                                               
+  id  | event_id | sent | event_notification_group_id | user_notification_id |        created         
+------+----------+------+-----------------------------+----------------------+------------------------
+ 2443 |     2526 |    0 |                         545 |                 1837 | 2014-03-27 16:48:23+00
+(1 row)
+```
+
+As you can see, this has a user_notification_id which matches the Comment subscription (1837) in the User Notification table which was created when TestTwo created the thread. An entry in the Event Notification table means TestTwo will have a notification:
+
+![TestTwo Notification Screenshot](http://jbrt.org/ddg/notification_testtwo.png)
+
 
 # Context
 
