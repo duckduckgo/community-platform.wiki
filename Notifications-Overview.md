@@ -213,13 +213,53 @@ select count (*) as user_notification from user_notification;
 Our starting counts are:
 
 ```
-event_notification: 2428
-event_notification_group: 540
-user_notification: 1817
+event_notification: 2432
+event_notification_group: 544
+user_notification: 1827
 ```
 
-TestTwo creates a new post in General Ramblings.
+TestTwo creates a new post in General Ramblings, which creates two new entries in the User Notification (follow) table:
 
+```
+event_notification: 2432
+event_notification_group: 544
+user_notification: 1829
+
+ddgc=# select * from user_notification order by id desc limit 2;                                                                                                                                                
+  id  | users_id | user_notification_group_id | context_id | cycle | xmpp | cycle_time |       last_check       |        created         
+------+----------+----------------------------+------------+-------+------+------------+------------------------+------------------------
+ 1837 |        3 |                          1 |       1258 |     1 |    0 |            | 2014-03-27 16:22:36+00 | 2014-03-27 16:22:36+00
+ 1836 |        3 |                         19 |         66 |     1 |    0 |            | 2014-03-27 16:22:35+00 | 2014-03-27 16:22:35+00
+
+ddgc=# select * from user_notification_group where id = 1 or id = 19;
+ id |      type      |          context          | with_context_id |       group_context       |        sub_context        | action | priority | filter_by_language | email_has_content | data |        created         
+----+----------------+---------------------------+-----------------+---------------------------+---------------------------+--------+----------+--------------------+-------------------+------+------------------------
+  1 | replies        | DDGC::DB::Result::Comment |               1 | DDGC::DB::Result::Comment | DDGC::DB::Result::Comment | live   |      100 |                  0 |                 1 | {}   | 2014-03-21 10:25:24+00
+ 19 | forum_comments | DDGC::DB::Result::Thread  |               1 | DDGC::DB::Result::Thread  | DDGC::DB::Result::Comment | live   |        0 |                  0 |                 1 | {}   | 2014-03-21 10:25:24+00
+(2 rows)
+```
+
+We are subscribed to two new notifications, the thread and the comment in it (Comments in General ramblings are anchored to a Thread like Comments elsewhere are anchored to the Blog Post, Idea, Translation etc.) A Thread is just a forum topic, the thread starter post's text is a comment anchored to the thread... So a thread with title "Hello" and content "World has two table entries:
+
+```
+ddgc=# select * from thread order by id desc limit 1;                                                                                                                                                           
+ id | users_id | forum | comment_id |  key  | title | data | sticky | readonly | done | deleted |        created         |        updated         | ghosted | checked | seen_live | old_url 
+----+----------+-------+------------+-----+-------+------+--------+----------+------+---------+------------------------+------------------------+---------+---------+-----------+---------
+ 66 |        3 |     1 |       1258 | hello | Hello | {}   |      0 |        0 |    0 |       0 | 2014-03-27 16:22:35+00 | 2014-03-27 16:34:11+00 |       0 |         |         1 | 
+(1 row)
+
+ddgc=# select * from comment order by id desc limit 1;
+  id  | users_id | content |         context          | context_id | deleted | readonly | is_html | data |        created         |        updated         | ghosted | checked | seen_live | parent_id 
+------+----------+---------+--------------------------+------------+---------+----------+---------+------+------------------------+------------------------+---------+---------+-----------+-----------
+ 1258 |        3 | World   | DDGC::DB::Result::Thread |         66 |       0 |        0 |       0 | {}   | 2014-03-27 16:22:35+00 | 2014-03-27 16:34:11+00 |       0 |         |         1 |          
+(1 row)
+```
+
+And you can see in the context_id field of the user_notification query above that it links to DDGC::DB::Result::Comment id 1258 and DDGC::DB::Result::Thread id 66.
+
+And as we would expect from this, the thread and comment show up in our "Following" page for user TestTwo:
+
+![Following screenshot](http://jbrt.org/ddg/notifications_following.png)
 
 # Context
 
