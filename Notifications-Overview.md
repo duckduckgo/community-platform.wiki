@@ -313,6 +313,23 @@ Linking these Event Notifications to a single Event Notification Group entry (wh
 
 ![Grouped notifications screenshot](http://jbrt.org/ddg/grouped_notifications.png)
 
+So we can see here that there are 240 new tokens for translation in one of our domains in TestTwo's (user id 3) notifications. This means we have 240 Event Notifications in one Event Notification Group (id 1 in this case):
+
+```
+ddgc=# select count(distinct event_notification.id)
+ddgc-# from   event_notification
+ddgc-# join   user_notification
+ddgc-# on     user_notification.id = event_notification.user_notification_id
+ddgc-# where  user_notification.users_id = 3
+ddgc-# and    event_notification.event_notification_group_id = 1;
+ count 
+-------
+   240
+(1 row)
+```
+
+
+
 # Context
 
 A complete context describes the notifiable event, e.g. replies to a specific Comment which belongs to a specific Idea or a vote on a specific translation which belongs to a specific language and token domain.
