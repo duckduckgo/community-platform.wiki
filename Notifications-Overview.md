@@ -305,7 +305,13 @@ ddgc=# select * from event_notification_group where id = 545;
 (1 row)
 ```
 
-There are other routes to this information. The actual role of the 
+There are other routes to this information. The actual role of the Event Notification Group table is to deduplicate or group certain classes of events into a single followed event. In our example, the comment is a fairly discrete, standalone event and results in one new entry in the Event Notification table.
+
+If you have submitted translations for a given language for a given token domain, you may be subscribed to receive info on new tokens created for that domain. Each individual token is an Event and an Event Notification, but to generate a notification for each of these would be too much - potentially dozens of tokens will be uploaded at a time.
+
+Linking these Event Notifications to a single Event Notification Group entry (which in turn will link to a User Notification Group denoting the type/context of the notification) will turn each of these sets of events into a single notification:
+
+![Grouped notifications screenshot](http://jbrt.org/ddg/grouped_notifications.png)
 
 # Context
 
