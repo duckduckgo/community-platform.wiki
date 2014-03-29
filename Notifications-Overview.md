@@ -334,6 +334,18 @@ The unique types of notification groupings are the entries in User Notification 
 
 A complete context describes the notifiable event, e.g. replies to a specific Comment which belongs to a specific Idea or a vote on a specific translation which belongs to a specific language and token domain.
 
+In terms of Events and Notifications, the Contexts are described the the User Notification Groups table, so in our example above where there were grouped by User Notification Group 12:
+
+```
+ddgc=# select * from user_notification_group where id = 12;  
+ id |  type  |         context         | with_context_id |          group_context          | sub_context | action | priority | filter_by_language | email_has_content | data |        created         
+----+--------+-------------------------+-----------------+---------------------------------+-------------+--------+----------+--------------------+-------------------+------+------------------------
+ 12 | tokens | DDGC::DB::Result::Token |               0 | DDGC::DB::Result::Token::Domain |             | create |        1 |                  0 |                 1 | {}   | 2014-03-21 10:25:24+00
+(1 row)
+```
+
+Tokens, grouped by Domain. The actual text of the entries are the DBIx::Class names of the tables containing associated data.
+
 # Creating a new notification type
 
 Creation of a brand new notifiable action requires deciding on the Context this notification belongs in. This could be a brand new context, or a new combination of existing ones.
