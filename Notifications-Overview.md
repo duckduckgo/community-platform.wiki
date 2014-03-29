@@ -328,7 +328,7 @@ ddgc-# and    event_notification.event_notification_group_id = 1;
 (1 row)
 ```
 
-
+The unique types of notification groupings are the entries in User Notification Group, so to add a new type of notification there, we need a new Context (the storage and triggering mechanisms for the event data), and a new User Notification Group to describe this Context and how it is grouped (if at all).
 
 # Context
 
