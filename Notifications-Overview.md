@@ -330,7 +330,7 @@ ddgc-# and    event_notification.event_notification_group_id = 1;
 
 The unique types of notification groupings are the entries in User Notification Group, so to add a new type of notification there, we need a new Context (the storage and triggering mechanisms for the event data), and a new User Notification Group to describe this Context and how it is grouped (if at all).
 
-# Context
+## Context
 
 A complete context describes the notifiable event, e.g. replies to a specific Comment which belongs to a specific Idea or a vote on a specific translation which belongs to a specific language and token domain.
 
@@ -346,12 +346,15 @@ ddgc=# select * from user_notification_group where id = 12;
 
 Tokens, grouped by Domain. The actual text of the entries are the DBIx::Class names of the tables containing associated data.
 
-# Creating a new notification type
+# Manipulating Notifications
 
-Creation of a brand new notifiable action requires deciding on the Context this notification belongs in. This could be a brand new context, or a new combination of existing ones.
+While the plain SQL above helps demonstrate the core of notification generation, their retrieval is performed by a DBIx::Class prefetch query which pulls in the related data for each notification - so with the queries above we know there might be 240 new tokens in a domain, but we need to know which domain before reporting it.
 
+There is also a DBIx::Class role which handles events in a generic manner for each notification type, hence the idea of a Context - the role uses the classes which extend it, ones which require the notification role, to denote which Context an event occurred in.
 
+## Creating a new notification type
 
+<!-- So, a new notification type is a DBIx::Class Result which extends the  -->
 
 
 
