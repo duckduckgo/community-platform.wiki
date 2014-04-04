@@ -132,6 +132,10 @@ A very rough overview of the translation process ([diagram asciio file](http://j
    '-----------'
 ```
 
+## New Languages
+
+
+
 # Code
 
 ## Community platform
