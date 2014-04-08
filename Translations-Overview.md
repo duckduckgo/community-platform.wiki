@@ -152,7 +152,7 @@ When this information is saved, you may then add a language. Go to Language edit
 - Language name in English: Latvian in Latvia
 - Right to left: No
 - Language and country name in local language: Latviski Latvijā
-- Language only in local language: Latviski
+- Language only in local language: Latviešu valoda
 - Country: Latvia
 - Locale: lv_LV
 - nplurals: 2
