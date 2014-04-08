@@ -134,7 +134,39 @@ A very rough overview of the translation process ([diagram asciio file](http://j
 
 ## New Languages
 
+To add a new language, you'll likely be armed with information mailed by a volunteer via the platform. For this example, we'll add "Latvian in Latvia".
 
+Countries and Languages are added separately and are dependent on each other (country will have a primary language configured).
+
+From the admin area, got to Language & Country Editor -> Country Editor -> New Country... and enter the requested details, in this case:
+
+Country name in English: Latvia
+Country name in local language: Latvijā
+Virtual Country: No
+2 letter Country Code: lv
+Primary Flag: https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Latvia.svg
+
+When this information is saved, you may then add a language. Go to Language editor -> New language...
+
+
+Language name in English: Latvian in Latvia
+Right to left: No
+Language and country name in local language: Latviski Latvijā
+Language only in local language: Latviski
+Country: Latvia
+Locale: lv_LV
+nplurals: 2
+Plural: n != 1
+
+You may now go back to the country editor and update Latvia to set its primary language to Latvian.
+
+The next step is to generate a flag icon, which is done from the shell by:
+
+```
+$ script/ddgc_generate_flag_sprites.pl
+```
+
+Though the existing flag sprites may be cached (they all exist in one file) so it could take a short while for the flag to appear.
 
 # Code
 
