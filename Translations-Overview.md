@@ -141,7 +141,7 @@ Countries and Languages are added separately and are dependent on each other (co
 From the admin area, got to Language & Country Editor -> Country Editor -> New Country... and enter the requested details, in this case:
 
 - Country name in English: Latvia
-- Country name in local language: Latvijā
+- Country name in local language: Latvija
 - Virtual Country: No
 - 2 letter Country Code: lv
 - Primary Flag: https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Latvia.svg
