@@ -168,6 +168,19 @@ $ script/ddgc_generate_flag_sprites.pl
 
 Though the existing flag sprites may be cached (they all exist in one file) so it could take a short while for the flag to appear.
 
+Then we need to add this language to the various token domains:
+
+```
+$ script/ddgc_add_language_to_domain.pl lv_LV duckduckgo-duckduckgo
+$ script/ddgc_add_language_to_domain.pl lv_LV duckduckgo-donttrackus
+$ script/ddgc_add_language_to_domain.pl lv_LV duckduckgo-whatisdnt
+$ script/ddgc_add_language_to_domain.pl lv_LV duckduckgo-dontbubbleus
+$ script/ddgc_add_language_to_domain.pl lv_LV duckduckgo-fixtracking
+$ script/ddgc_add_language_to_domain.pl lv_LV test
+```
+
+We should now be able to collect translations in Latvian!
+
 # Code
 
 ## Community platform
