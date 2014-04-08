@@ -140,23 +140,23 @@ Countries and Languages are added separately and are dependent on each other (co
 
 From the admin area, got to Language & Country Editor -> Country Editor -> New Country... and enter the requested details, in this case:
 
-Country name in English: Latvia
-Country name in local language: Latvijā
-Virtual Country: No
-2 letter Country Code: lv
-Primary Flag: https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Latvia.svg
+- Country name in English: Latvia
+- Country name in local language: Latvijā
+- Virtual Country: No
+- 2 letter Country Code: lv
+- Primary Flag: https://upload.wikimedia.org/wikipedia/commons/8/84/Flag_of_Latvia.svg
 
 When this information is saved, you may then add a language. Go to Language editor -> New language...
 
 
-Language name in English: Latvian in Latvia
-Right to left: No
-Language and country name in local language: Latviski Latvijā
-Language only in local language: Latviski
-Country: Latvia
-Locale: lv_LV
-nplurals: 2
-Plural: n != 1
+- Language name in English: Latvian in Latvia
+- Right to left: No
+- Language and country name in local language: Latviski Latvijā
+- Language only in local language: Latviski
+- Country: Latvia
+- Locale: lv_LV
+- nplurals: 2
+- Plural: n != 1
 
 You may now go back to the country editor and update Latvia to set its primary language to Latvian.
 
