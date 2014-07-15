@@ -8,7 +8,7 @@ Translation Managers are volunteers that contribute to the DuckDuckGo community 
 * Follow up on comments and/or questions from translators
 
 ## Do you want to help us translate?
-Just create an accout on https://duck.co/translate and you are set to go.
+Just create an account on https://duck.co/translate and you are set to go.
 
 ## You want to become a Translation Manager for language X?
 ### Onboarding requirements
@@ -20,7 +20,7 @@ If you'd like to volunteer to be a token manager, please send your community pla
 Please read our Translation documentation before you do so. 
 If you don't get a reply in 2 days, please retry or contact us at: inbound@duckduckgo.com
 
-## Translation Manager Standard operating procedures
+## Translation Manager Standard Operations
 * Your account on the Community Platform is publicly visible so other people can find and contact you.
 * Communication through the mailing list: duckduckgo-translation@listbox.com
 * There are Discussion forums per domain. Communicate with other users with this.
