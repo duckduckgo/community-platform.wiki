@@ -23,7 +23,7 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 ## Translation Manager Standard Operations
 * Your account on the Community Platform is publicly visible so other people can find and contact you.
 * Communication through the mailing list: duckduckgo-translation@listbox.com
-* There are Discussion forums per domain. Communicate with other users with this.
+* There are Discussion forums per domain. Communicate about tokens and translation with translators with this public available program. (For future translators some things are clear to them by reading these discussions.)
 * Every token can have comments. This is a nice way to let everyone know why a token have been set to invalid.
 * If there is more than one TM and if the language has no fixed orthography, the TM's should agree a common standard. Find the best way to communicate with each other.
 * Once a specific orthography has been established on DDG for localization into your language, this should be followed by new TMs unless there is a overwhelming case for changing this.
