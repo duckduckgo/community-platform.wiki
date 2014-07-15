@@ -28,6 +28,70 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 * If there is more than one TM and if the language has no fixed orthography, the TM's should agree a common standard. Find the best way to communicate with each other.
 * Once a specific orthography has been established on DDG for localization into your language, this should be followed by new TMs unless there is a overwhelming case for changing this.
 
+## We are actively looking for Translation Managers for following languages, as we have none
+*  Albanian in Albania
+*  Arabic in Algeria
+*  Arabic in Jordan
+*  Armenian in Armenia
+*  Asturian in Spain
+*  Basque in Basque Country
+*  Basque in France
+*  Belarusian in Belarus
+*  Bengali in Bangladesh
+*  Bengali (India)
+*  Bosnian in Bosnia and Herzegovina
+*  Bulgarian in Bulgaria
+*  Cornish in Cornwall
+*  Czech in Czech Republic
+*  Danish in Denmark
+*  English in Australia
+*  Esperanto
+*  Estonian in Estonia
+*  French in Belgium
+*  French in Switzerland
+*  Georgian in Georgia
+*  German in Switzerland
+*  Gujarati in India
+*  Hebrew in Israel
+*  Hindi of India
+*  Hungarian in Hungary
+*  Icelandic in Iceland
+*  Ido
+*  Irish in Ireland
+*  Japanese in Japan
+*  Kannada in India
+*  Kyrgyz in Kyrgyzstan
+*  Latin in Ancient Rome
+*  Latvian in Latvia
+*  Lingala in Democratic Republic of the Congo
+*  Lithuanian in Lithuania
+*  Malayalam in India
+*  Malay in Malaysia
+*  Marathi in India
+*  Mongolian in Mongolia
+*  Nepali in Nepal
+*  Norwegian (bokmÃ¥l) in Norway
+*  Norwegian (nynorsk) in Norway
+*  Pashto in Afghanistan
+*  Persian in Iran
+*  Picard in France
+*  Romanian in Romania
+*  Russian of Russia
+*  Serbian in Serbia
+*  Simplified Chinese
+*  Slovak in Slovakia
+*  Slovene in Slovenia
+*  Tagalog in the Philippines
+*  Tamil in India
+*  Telugu in India
+*  Thai in Thailand
+*  Tibetan in Tibet
+*  Toki Pona
+*  Tok Pisin of Papua New Guinea
+*  Ukrainian in Ukraine
+*  Urdu in Pakistan
+*  Vietnamese in Vietnam
+
 ## Questions about your language? Contact your Translation Manager
 Belgisch-Nederlands [nl_BE]
 * K.Rens
