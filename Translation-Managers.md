@@ -96,6 +96,9 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 Belgisch-Nederlands [nl_BE]
 * K.Rens
 
+Italian-Italy [it_IT]
+* random2
+
 Nederland-Nederlands [nl_NL]
 * Paul, username: preemeijer
 
