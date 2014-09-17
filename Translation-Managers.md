@@ -28,6 +28,9 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 * If there is more than one TM and if the language has no fixed orthography, the TM's should agree a common standard. Find the best way to communicate with each other.
 * Once a specific orthography has been established on DDG for localization into your language, this should be followed by new TMs unless there is a overwhelming case for changing this.
 
+## Standard agreements
+* Translations are informal.
+
 ## We are actively looking for Translation Managers for following languages, as we have none
 *  Albanian in Albania
 *  Arabic in Algeria
