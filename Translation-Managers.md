@@ -105,4 +105,7 @@ Italian-Italy [it_IT]
 Nederland-Nederlands [nl_NL]
 * Paul, username: preemeijer
 
+Polski w Polsce [pl_PL]
+* Prefix
+
 (List to be completed)
