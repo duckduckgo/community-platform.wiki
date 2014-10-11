@@ -30,6 +30,7 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 
 ## Standard agreements
 * Translations are informal.
+  - German of Germany, Deutsch: Höflichkeitsform (Sie), Infinitiv und Indikativ
 
 ## We are actively looking for Translation Managers for following languages, as we have none
 *  Albanian in Albania
@@ -98,6 +99,9 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 ## Questions about your language? Contact your Translation Manager
 Belgisch-Nederlands [nl_BE]
 * K.Rens
+
+Deutsch / German [de_DE] German of Germany
+* Tobias Bannert (toba)
 
 Italian-Italy [it_IT]
 * random2
