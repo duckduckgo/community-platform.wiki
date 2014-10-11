@@ -113,4 +113,7 @@ Nederland-Nederlands [nl_NL]
 Polski w Polsce [pl_PL]
 * Prefix
 
+Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
+* Mìcheal (akerbeltz)
+
 (List to be completed)
