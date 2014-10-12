@@ -100,6 +100,9 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 Belgisch-Nederlands [nl_BE]
 * K.Rens
 
+Colombian Spanish [es_CO]
+* jorgemsdb
+
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
 
