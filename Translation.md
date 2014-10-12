@@ -1,5 +1,5 @@
 # Tokens
-For background information about Translation. Please go to page...
+For background information about Translation. Please go to page [Translation System](https://github.com/duckduckgo/community-platform/wiki/Translation-System).
 
 ### Simple token
 ### Token with context
