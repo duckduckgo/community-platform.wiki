@@ -1,4 +1,6 @@
 # Tokens
+For background information about Translation. Please go to page...
+
 ### Simple token
 ### Token with context
 ### Placeholders in tokens
@@ -9,3 +11,5 @@
 
 # Domains
 
+# Standard agreements
+This short list is to know about what basic things you, as a translator, need to know about rules we agreed upon.
