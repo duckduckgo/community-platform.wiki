@@ -16,21 +16,17 @@ A concept which may be defined by a single word in the original language may hav
 be it because the target language is more nuanced in general or because the specific subject is particularly well-defined in the target language.
 An example of the issues with direct translation is shown below.
 In German airlines, it is quite common to read the following:
-
-`"Bitte anschnallen!"`
+> "Bitte anschnallen!"
 
 The meaning of this sentence is equivalent to the following English sentence:
-
-`"Fasten your seat belts!"`
+>"Fasten your seat belts!"
 
 However, translating "Bitte anschnallen!" to English would yield this sentence:
-
-`"Please fasten!"`
+>"Please fasten!"
 
 This sentence is clearly lacking, and whilst the meaning can be inferred from context, it would sounds unnatural to most native English speakers. 
 A native German speaker would be very unlikely to use the direct translation of the English sentence:
-
-`"Bitte festschnallen mit ihrem Sicherheitsgurt!"`
+>"Bitte festschnallen mit ihrem Sicherheitsgurt!"
 
 This sounds just as unnatural to German speaker as "Please fasten!" does to English speakers. To make the translation sound more fluid and "human" requires, unsurprisingly, a human element. 
 
@@ -42,10 +38,9 @@ This changes about most punctuations and of course the flow of the page itself, 
 ### Grammatical numbers
 In most languages (like English), there are 2 so called grammatical cases for numbers: 
 B<singular> and B<plural>. In those languages B<plural> is used, if you have none, or many. And B<singular> is only used if you have just one:
+>You have 1 message.
 
-`You have 1 message.`
-
-`You have 2 messages.` (or also 0 or more than 2)
+>You have 2 messages. (or also 0 or more than 2)
 
 In other languages, there are up to 5 different cases for plural. 
 It Sometimes depends on complex maths which we don't like to explain, but luckily the world has defined logic for this. 
@@ -64,12 +59,11 @@ In Slovak (the language spoken in Slovakia) there are 3 "plural forms", defined 
 `nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2`
 
 So the text above would require 3 cases:
+>Mas 1 spravu.
 
-`Mas 1 spravu.`
+>Mas 2 spravy. (or 3 and 4)
 
-`Mas 2 spravy.` (or 3 and 4)
-
-`Mas 5 sprav.` (or also 0 and more than 5)
+>Mas 5 sprav. (or also 0 and more than 5)
 
 ### Gender cases
 Also relevant in most languages, is the gender, which might have influence on the case of the word. 
@@ -83,6 +77,5 @@ Integrating the translation with socializing components and more visualization o
 ## Sprintf
 ## Token scraping
 ## Token translation storage
-## Overlapping tokes
 ***
 > _(Token domain translation functions)_
