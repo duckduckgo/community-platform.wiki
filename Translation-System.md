@@ -19,19 +19,22 @@ be it because the target language is more nuanced in general or because the spec
 An example of the issues with direct translation is shown below.
 
 In German airlines, it is quite common to read the following:
+
 `"Bitte anschnallen!"`
 
 The meaning of this sentence is equivalent to the following English sentence:
+
 `"Fasten your seat belts!"`
 
-However, translating **"Bitte anschnallen!"** to English would yield this sentence:
+However, translating "Bitte anschnallen!" to English would yield this sentence:
+
 `"Please fasten!"`
 
 This sentence is clearly lacking, and whilst the meaning can be inferred from context, it would sounds unnatural to most native English speakers. 
 
 A native German speaker would be very unlikely to use the direct translation of the English sentence:
 `"Bitte festschnallen mit ihrem Sicherheitsgurt!"`
-This sounds just as unnatural to German speaker as **"Please fasten!"** does to English speakers. To make the translation sound more fluid and "human" requires, unsurprisingly, a human element. 
+This sounds just as unnatural to German speaker as "Please fasten!" does to English speakers. To make the translation sound more fluid and "human" requires, unsurprisingly, a human element. 
 
 Translation software is currently unable to take into account context and select from a list of translations, leading to "errors" such as in the examples above.
 
