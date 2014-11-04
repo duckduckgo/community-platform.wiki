@@ -115,4 +115,6 @@ Polski w Polsce [pl_PL]
 Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
 * Mìcheal (akerbeltz)
 
+Swedish in Sweden [sv_SE]
+* Jan Lindblom (@janlindblom)
 (List to be completed)
