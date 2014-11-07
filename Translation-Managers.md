@@ -96,11 +96,44 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 Belgisch-Nederlands [nl_BE]
 * K.Rens
 
+Català a Catalunya [ca_ES]
+* ismab2013
+
 Colombian Spanish [es_CO]
 * jorgemsdb
 
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
+
+Español de Argentina [es_AR]
+* ismab2013
+
+Español en Chile [es_CL]
+* ismab2013
+
+Español de Colombia [es_CO]
+* ismab2013
+
+Español de Costa Rica [es_CR]
+* ismab2013
+
+Español en Ecuador [es_EC]
+* ismab2013
+
+Español de España [es_ES]
+* ismab2013
+
+Español Mexicano [es_MX]
+* ismab2013
+
+Español Peruano [es_PE]
+* ismab2013
+
+Español de Uruguay [es_UY]
+* ismab2013
+
+Español Venezolano [es_VE]
+* ismab2013
 
 French in France
 * Azyz 
