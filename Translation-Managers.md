@@ -102,6 +102,9 @@ Colombian Spanish [es_CO]
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
 
+French in France
+* Azyz 
+
 Galego / Galician [gl_ES] Galego de Galicia
 * Xosé M. Lamas (xosem)
 
