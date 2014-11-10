@@ -44,7 +44,6 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 *  Cornish in Cornwall
 *  Czech in Czech Republic
 *  Danish in Denmark
-*  English in Australia
 *  Esperanto
 *  Estonian in Estonia
 *  French in Belgium
@@ -104,6 +103,9 @@ Colombian Spanish [es_CO]
 
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
+
+English in Australia [en_AU]
+* (jlg) 
 
 Español de Argentina [es_AR]
 * ismab2013
