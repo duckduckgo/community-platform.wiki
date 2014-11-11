@@ -87,7 +87,6 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 *  Tibetan in Tibet
 *  Toki Pona
 *  Tok Pisin of Papua New Guinea
-*  Ukrainian in Ukraine
 *  Urdu in Pakistan
 *  Vietnamese in Vietnam
 
@@ -159,4 +158,6 @@ Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
 Swedish in Sweden [sv_SE]
 * Jan Lindblom (janlindblom)
 
+Ukrainian in Ukraine [uk_UA]
+* voldymyr
 (List to be completed)
