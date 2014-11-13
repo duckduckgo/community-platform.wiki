@@ -100,6 +100,9 @@ Català a Catalunya [ca_ES]
 Colombian Spanish [es_CO]
 * jorgemsdb
 
+Croatian in Croatia [hr_HR]
+* Tomislav Kućar (frainfreeze)
+
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
 
