@@ -101,7 +101,7 @@ Colombian Spanish [es_CO]
 * jorgemsdb
 
 Croatian in Croatia [hr_HR]
-* Tomislav Kućar (frainfreeze)
+* Nagami
 
 Deutsch / German [de_DE] German of Germany
 * Tobias Bannert (toba)
