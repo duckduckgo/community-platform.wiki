@@ -21,9 +21,9 @@ Below you see the **Translations:** from you or other users.
 ### Token with context
 As you can see, the above example was a simple token, it is just text, it does not really concern any of our problem cases. A problem case would be, for example, the token **Medium**. This is a very very vague word, you need a bit of a context to really find the right translation, even if you think that it is very clear in English, you can imagine that a lonely Medium can be in lots of different kinds of **context**. Gettext offers here the option to give a so called context additional to a token, which allows us to give a bit more "context" without changing the token itself.
 
-_[todo: add screenshot]_
+![Screenshot Token with Context](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/token-notes-link.png)
 
-As you see, above the word that has to be translated, you see **Context**, which SHOULD not be taken as the real description for the context, on contrary. This context helps everyone working with the tokens to find this specific token in the code, templates or wherever it needs to be coordinated.
+As you see, above the word that has to be translated, you see **Context**, which SHOULD not be taken as the real description for the context, on contrary. This context helps everyone working with the tokens to find this specific token in the code, templates or wherever it needs to be coordinated. 
 
 A much clearer description is in the **notes** for this token. More and more notes are filled with a link to a picture that shows you exactly where the token is used on the domain.
 
@@ -40,6 +40,8 @@ At first gettext will try to find the translation for this given token, and in t
 Given this translation example, the translated text for a user switched to Pirate, with the username Doe, would be:
 
 > Doe, ahoi! hrrr
+
+![Screenshot Token a Placeholder](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/ placeholder-token.png)
 
 ### Placeholders and grammatical numbers
 Additionally to placeholders for text, we always cover combined with gettext the option for dynamic numbered cases, which requires to decide for the proper grammatical numbers case in the language, and replace the placeholder for the number with the number given for the case. 
