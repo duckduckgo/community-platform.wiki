@@ -30,6 +30,7 @@ A much clearer description is in the **notes** for this token. More and more not
 So here is already a very first thing to take care of, if you are responsible for working with tokens, you can't give everything a context, else the reusage of tokens is much harder.
 
 ### Placeholders in tokens
+![Screenshot Token a Placeholder](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/placeholder-token.png)
 Placeholders in tokens are giving many options to make the displaying of the text more fine tuned. Often it is required that inside the text itself you put a special wrapping for the display, like HTML. This can be achieved with placeholders. This allows the translator to move the dynamic text to another place, which is more proper in his language (like if it would be right to left, the placeholder might be more left). 
 
 Two things are happening in the translation system:
@@ -40,8 +41,6 @@ At first gettext will try to find the translation for this given token, and in t
 Given this translation example, the translated text for a user switched to Pirate, with the username Doe, would be:
 
 > Doe, ahoi! hrrr
-
-![Screenshot Token a Placeholder](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/ placeholder-token.png)
 
 ### Placeholders and grammatical numbers
 Additionally to placeholders for text, we always cover combined with gettext the option for dynamic numbered cases, which requires to decide for the proper grammatical numbers case in the language, and replace the placeholder for the number with the number given for the case. 
