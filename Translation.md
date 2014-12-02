@@ -9,7 +9,8 @@ So called tokens, which are the main part of all the flows about translation.
 Coders are making tokens in the code, the templates or wherever it's needed. Those tokens define the texts that have to get translated. So, a very important point here is to understand that the text that has to be translated is the token. Let's see some examples of templates that make it easier to understand this system.
 
 ### Simple token
-Example of a simple token is _[todo: add screenshot]_. This defines a simple token with the tekst _[add seen text of the screenshot]_. 
+Example of a simple token. This defines a simple token
+![Screenshot Simple Token Example](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/simple-token.png)
 
 Gettext, our translation storage, actually has no data file for these so called tokens itself because the text data file only contains the token AND a translation. To have a good normalization, we store this in our database under the same fieldname as expected by gettext. Those tokens are stored in the database of our community platform.
 
