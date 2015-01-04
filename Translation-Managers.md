@@ -129,6 +129,7 @@ Español de España [es_ES]
 
 Español Mexicano [es_MX]
 * ismab2013
+* Dan_Xpejel
 
 Español Peruano [es_PE]
 * ismab2013
