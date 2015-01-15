@@ -72,7 +72,6 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 *  Norwegian (bokmÃ¥l) in Norway
 *  Norwegian (nynorsk) in Norway
 *  Pashto in Afghanistan
-*  Persian in Iran
 *  Picard in France
 *  Romanian in Romania
 *  Russian of Russia
@@ -81,7 +80,6 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 *  Slovak in Slovakia
 *  Slovene in Slovenia
 *  Tagalog in the Philippines
-*  Tamil in India
 *  Telugu in India
 *  Thai in Thailand
 *  Tibetan in Tibet
@@ -140,7 +138,7 @@ Español de Uruguay [es_UY]
 Español Venezolano [es_VE]
 * ismab2013
 
-French in France
+French in France [fr_FR]
 * Azyz 
 
 Galego / Galician [gl_ES] Galego de Galicia
@@ -153,6 +151,9 @@ Nederland-Nederlands [nl_NL]
 * Paul, username: preemeijer
 * Thulinma
 
+Persian in Iran [fa_IR]
+* narseh
+
 Polski w Polsce [pl_PL]
 * Prefix
 
@@ -161,6 +162,9 @@ Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
 
 Swedish in Sweden [sv_SE]
 * Jan Lindblom (janlindblom)
+
+Tamil in India [ta_IN]
+* michaelfranklin
 
 Ukrainian in Ukraine [uk_UA]
 * voldymyr
