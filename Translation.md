@@ -4,6 +4,9 @@ Just create an account on https://duck.co/translate and you are set to go.
 ### For background information about Translation.
 Please go to page [Translation System](https://github.com/duckduckgo/community-platform/wiki/Translation-System).
 
+### For issues.
+If you experience a problem with translating (or translations) please see go to the following overview of [open Translation issues](https://github.com/duckduckgo/community-platform/labels/Translations "is:open label:Translations") on GitHub.
+
 # Tokens
 So called tokens, which are the main part of all the flows about translation. 
 Coders are making tokens in the code, the templates or wherever it's needed. Those tokens define the texts that have to get translated. So, a very important point here is to understand that the text that has to be translated is the token. Let's see some examples of templates that make it easier to understand this system.
