@@ -154,7 +154,7 @@ Nederland-Nederlands [nl_NL]
 Persian in Iran [fa_IR]
 * narseh
 
-Polski w Polsce [pl_PL]
+Polish in Poland/Polski w Polsce [pl_PL]
 * Prefix
 
 Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
