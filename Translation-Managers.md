@@ -89,6 +89,9 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 *  Vietnamese in Vietnam
 
 ## Questions about your language? Contact your Translation Manager
+Arabic in Saudi Arabia [ar_SA]
+* AdbAlnour
+
 Belgisch-Nederlands [nl_BE]
 * K.Rens
 
