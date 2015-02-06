@@ -24,6 +24,11 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 * If there is more than one TM and if the language has no fixed orthography, the TM's should agree a common standard. Find the best way to communicate with each other.
 * Once a specific orthography has been established on DDG for localization into your language, this should be followed by new TM's unless there is a overwhelming case for changing this.
 
+### Adding token notes
+Adding token notes is essential to help our community understand the purpose of a translation. You as a Translation Manager can add token notes. Notes are the same across all languages so your updates to a token's note will show for every other language in the system. So that is why the following rules are applying to the adding token notes:
+* Notes must be in English (since they are shown to all translators in every language)
+* Try not to delete or edit a current note, unless you're adding more explanation or information. 
+
 ## Standard agreements
 * Translations are informal.
   - German of Germany, Deutsch: Höflichkeitsform (Sie), Infinitiv und Indikativ
