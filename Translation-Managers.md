@@ -117,6 +117,7 @@ English in Australia [en_AU]
 
 Español de Argentina [es_AR]
 * ismab2013
+* KNTRO
 
 Español en Chile [es_CL]
 * ismab2013
