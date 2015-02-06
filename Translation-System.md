@@ -196,4 +196,8 @@ In the case of the placeholder with an amount and a dynamic text, a translation 
     msgstr[0] "%d Nachricht hat %s."
     msgstr[1] "%d Nachrichten hat %s."
 ***
-> _(Token domain translation functions)_
+### Token domain translation functions
+    l(            msgid,                      ... )
+    ln(           msgid, msgid_plural, count, ... )
+    lp(  msgctxt, msgid,                      ... )
+    lnp( msgctxt, msgid, msgid_plural, count, ... )
