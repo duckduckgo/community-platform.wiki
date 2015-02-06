@@ -96,6 +96,50 @@ or for python with pip2 in your userspace:
 
 Inside the Perl distribution, you find also all the JavaScript required.
 ## Sprintf
+sprintf is a C function that defines the so called printf conventions for formatting a text with dynamic data. You will find it in every language, so you can always refer to the usage via your favorite programming language documentation.
+
+sprintf is made to take a format definition and some values for the dynamic parts in this definition to produce a new string. A simple example in Perl would be:
+    
+    perl -e'print sprintf("%s is my search engine!","DuckDuckGo")."\n";'
+
+The output of this will be:
+
+    DuckDuckGo is my search engine!
+
+The %s in the first parameter of sprintf is replaced with the second parameter we have given to the sprintf call. This is a very simple example, %s means string in this case. Alternative options are:
+
+    %%    a percent sign
+    %c    a character with the given number
+    %s    a string
+    %d    a signed integer, in decimal
+    %u    an unsigned integer, in decimal
+    %o    an unsigned integer, in octal
+    %x    an unsigned integer, in hexadecimal
+    %e    a floating-point number, in scientific notation
+    %f    a floating-point number, in fixed decimal notation
+    %g    a floating-point number, in %e or %f notation
+
+You will normally only face %s and probably %d in the context of DuckDuckGo, so don't be scared about the other options.
+
+%d is specific to display a number, as decimal, so if you would say:
+  
+    sprintf("%d bottles of beer",99.0);
+
+In your language, where 99.0 defines a float number, you would still get back:
+
+    "99 bottles of beer"
+
+A very important point here is the possibility to give several parameters, AND reorder them in the usage, for example:
+  
+    sprintf("From %s to %s",'A','B');
+    # returns "From A to B"
+
+This seems to force always $from in the first %s that appears, and $to in the second appearance of %s. If in some languages for example the order for this case gets "other around", then we can't change the order in the code of course, nor make a switch. Luckily sprintf allows us to use the data in other orders than given, as you can see on this example:
+
+    sprintf("To %2$s from %1$s",'A','B');
+    # returns "To B from A"
+
+This tells sprintf to put the first extra value into the %1$s and the second extra value into %2$s. So, if a translation that hits several placeholders, needs a different order for them, it can use this syntax to achieve this.
 
 ## Token scraping
 For "Locale::Simple", we made a scraper which is able to parse through any Javascript, Perl or Python scripts, to find those tokens. This makes it relevant to be careful about the positions of the tokens: Always have the complete token, and everything that is in it, in one line.
