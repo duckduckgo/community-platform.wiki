@@ -27,7 +27,8 @@ If you don't get a reply in 2 days, please retry or contact us at: inbound@duckd
 ### Adding token notes
 Adding token notes is essential to help our community understand the purpose of a translation. You as a Translation Manager can add token notes. Notes are the same across all languages so your updates to a token's note will show for every other language in the system. So that is why the following rules are applying to the adding token notes:
 * Notes must be in English (since they are shown to all translators in every language)
-* Try not to delete or edit a current note, unless you're adding more explanation or information. 
+* Try not to delete or edit a current note, unless you're adding more explanation or information.
+![adding token notes](https://github.com/preemeijer/ddg-communitywiki-screenshots/blob/master/adding-tokennotes.png)
 
 ## Standard agreements
 * Translations are informal.
