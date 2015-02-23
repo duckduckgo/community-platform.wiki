@@ -91,7 +91,6 @@ Adding token notes is essential to help our community understand the purpose of 
 *  Tibetan in Tibet
 *  Toki Pona
 *  Tok Pisin of Papua New Guinea
-*  Urdu in Pakistan
 *  Vietnamese in Vietnam
 
 ## Questions about your language? Contact your Translation Manager
@@ -178,4 +177,7 @@ Tamil in India [ta_IN]
 
 Ukrainian in Ukraine [uk_UA]
 * voldymyr
+
+Urdu in Pakistan [ur_PK]
+* haseeb
 (List to be completed)
