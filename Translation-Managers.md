@@ -95,7 +95,7 @@ Adding token notes is essential to help our community understand the purpose of 
 
 ## Questions about your language? Contact your Translation Manager
 Arabic in Saudi Arabia [ar_SA]
-* AdbAlnour
+* AbdAlnour Sami, username: AbdAlnour 
 
 Belgisch-Nederlands [nl_BE]
 * K.Rens
