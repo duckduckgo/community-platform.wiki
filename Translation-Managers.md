@@ -100,6 +100,9 @@ Arabic in Saudi Arabia [ar_SA]
 Belgisch-Nederlands [nl_BE]
 * K.Rens
 
+Bengali in Bangladesh [bn_BD]
+* moontasib
+
 Català a Catalunya [ca_ES]
 * ismab2013
 
