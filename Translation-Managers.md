@@ -168,6 +168,7 @@ Persian in Iran [fa_IR]
 
 Polish in Poland/Polski w Polsce [pl_PL]
 * Prefix
+* ppk
 
 Scottish Gaelic in the UK / Gàidhlig san Rìoghachd Aonaichte [gd_GB]
 * Mìcheal (akerbeltz)
