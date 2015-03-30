@@ -57,7 +57,6 @@ Adding token notes is essential to help our community understand the purpose of 
 *  Georgian in Georgia
 *  German in Switzerland
 *  Gujarati in India
-*  Hebrew in Israel
 *  Hindi of India
 *  Hungarian in Hungary
 *  Icelandic in Iceland
@@ -155,6 +154,9 @@ French in France [fr_FR]
 
 Galego / Galician [gl_ES] Galego de Galicia
 * Xosé M. Lamas (xosem)
+
+Hebrew in Israel / עברית בישראל [he_IL]
+* Sl (Shahaf Levi), Username: devsl
 
 Italian-Italy [it_IT]
 * random2
