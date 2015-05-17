@@ -70,7 +70,6 @@ Adding token notes is essential to help our community understand the purpose of 
 *  Lingala in Democratic Republic of the Congo
 *  Lithuanian in Lithuania
 *  Malayalam in India
-*  Malay in Malaysia
 *  Marathi in India
 *  Mongolian in Mongolia
 *  Nepali in Nepal
@@ -160,6 +159,9 @@ Hebrew in Israel / עברית בישראל [he_IL]
 
 Italian-Italy [it_IT]
 * random2
+
+Malay in Malaysia [ms_MY]
+* allentcm
 
 Nederland-Nederlands [nl_NL]
 * Paul, username: preemeijer
