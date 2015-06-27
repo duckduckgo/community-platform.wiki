@@ -45,6 +45,8 @@ Given this translation example, the translated text for a user switched to Pirat
 
 > Doe, ahoi! hrrr
 
+Spaces are not required around placeholders, so if in your language it's better to make something one word it is perfectly valid to do so.
+
 ### Placeholders and grammatical numbers
 Additionally to placeholders for text, we always cover combined with gettext the option for dynamic numbered cases, which requires to decide for the proper grammatical numbers case in the language, and replace the placeholder for the number with the number given for the case. 
 This is used to define a token which is based on the number for the specific token. In the definition in the gettext storage it ends like this:
