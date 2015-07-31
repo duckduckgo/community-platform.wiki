@@ -36,7 +36,6 @@ Adding token notes is essential to help our community understand the purpose of 
 
 ## We are actively looking for Translation Managers for following languages, as we have none
 *  Albanian in Albania
-*  Arabic in Algeria
 *  Arabic in Jordan
 *  Armenian in Armenia
 *  Asturian in Spain
@@ -93,7 +92,10 @@ Adding token notes is essential to help our community understand the purpose of 
 
 ## Questions about your language? Contact your Translation Manager
 Arabic in Saudi Arabia [ar_SA]
-* AbdAlnour Sami, username: AbdAlnour 
+* AbdAlnour Sami, username: AbdAlnour
+
+Arabic in Algeria [ar_DZ]
+* Ahmed, username: ahmedben
 
 Belgisch-Nederlands [nl_BE]
 * K.Rens
