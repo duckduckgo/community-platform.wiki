@@ -88,6 +88,7 @@ Adding token notes is essential to help our community understand the purpose of 
 *  Tibetan in Tibet
 *  Toki Pona
 *  Tok Pisin of Papua New Guinea
+*  Turkish in Turkey  
 *  Vietnamese in Vietnam
 
 ## Questions about your language? Contact your Translation Manager
