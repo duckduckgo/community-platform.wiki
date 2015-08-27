@@ -8,7 +8,7 @@ Translation Managers are volunteers that contribute to the DuckDuckGo community 
 ## You want to become a Translation Manager for language X?
 ### Onboarding requirements
 * You should be able to demonstrate professional proficiency in the language and ideally it should be your mother tongue.
-* If you have made significant contributions for your language, either on this project or other projects tell us when you apply.
+* If you have made significant contributions for your language, either on this project or other projects tell us when you apply. This is usually between 50-100 translations in use on DuckDuckGo.com. You can see this on the right side of your userpage e.g. https://duck.co/user/zac
 
 ### Onboarding procedures
 If you'd like to volunteer to be a token manager, please send your community platform account name to ddgc@duckduckgo.com so that we can get your account set up for token management. 
