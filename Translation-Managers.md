@@ -68,7 +68,6 @@ Adding token notes is essential to help our community understand the purpose of 
 *  Latvian in Latvia
 *  Lingala in Democratic Republic of the Congo
 *  Lithuanian in Lithuania
-*  Malayalam in India
 *  Marathi in India
 *  Mongolian in Mongolia
 *  Nepali in Nepal
@@ -151,8 +150,11 @@ Español de Uruguay [es_UY]
 Español Venezolano [es_VE]
 * ismab2013
 
+French in Canada [fr_CA]
+* loupbrun
+
 French in France [fr_FR]
-* Azyz 
+* Azyz
 
 Galego / Galician [gl_ES] Galego de Galicia
 * Xosé M. Lamas (xosem)
@@ -165,6 +167,9 @@ Italian-Italy [it_IT]
 
 Malay in Malaysia [ms_MY]
 * allentcm
+
+Malayalam in India [ml_IN]
+* SalmanFaris
 
 Nederland-Nederlands [nl_NL]
 * Paul, username: preemeijer
@@ -191,4 +196,3 @@ Ukrainian in Ukraine [uk_UA]
 
 Urdu in Pakistan [ur_PK]
 * haseeb
-(List to be completed)
