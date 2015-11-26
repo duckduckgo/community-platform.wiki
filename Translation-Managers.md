@@ -205,8 +205,7 @@ Here are some short tutorials regarding FAQ by new/future Translation Managers t
 ### Show your languages and translation counts publicly?
 To enable the language count number on your userpage, you can do the following:
  1. Open your userpage (click on your name on the right on the screen)
- 2. Scroll down and you will see Your **userpage**
- 3. Click on **Edit userpage**
+ 2. Scroll down and you will see Your **userpage** and click on **Edit userpage**
  4. Scroll all the way down to **Other Widgets**
  5. Show your languages and translation counts publicly?  Set it to **Yes**
  6. Click on **Save Changes**
