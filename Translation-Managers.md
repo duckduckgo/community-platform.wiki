@@ -8,7 +8,8 @@ Translation Managers are volunteers that contribute to the DuckDuckGo community 
 ## You want to become a Translation Manager for language X?
 ### Onboarding requirements
 * You should be able to demonstrate professional proficiency in the language and ideally it should be your mother tongue.
-* If you have made significant contributions for your language, either on this project or other projects tell us when you apply. This is usually between 50-100 translations in use on DuckDuckGo.com. You can see this on the right side of your userpage e.g. https://duck.co/user/zac
+* If you have made significant contributions for your language, either on this project or other projects tell us when you apply. This is usually between 50-100 translations in use on DuckDuckGo.com. You can see this on the right side of your userpage e.g. https://duck.co/user/zac . 
+To enable this option see Appendix [1](### Show your languages and translation counts publicly?)
 
 ### Onboarding procedures
 If you'd like to volunteer to be a token manager, please send your community platform account name to ddgc@duckduckgo.com so that we can get your account set up for token management. 
@@ -196,3 +197,16 @@ Ukrainian in Ukraine [uk_UA]
 
 Urdu in Pakistan [ur_PK]
 * haseeb
+
+----
+# Appendix
+Here are some short tutorials regarding FAQ by new/future Translation Managers that are referenced in the text above.
+
+### Show your languages and translation counts publicly?
+To enable the language count number on your userpage, you can do the following:
+ 1. Open your userpage (click on your name on the right on the screen)
+ 2. Scroll down and you will see '''Your userpage'''
+ 3. Click on '''Edit userpage'''
+ 4. Scroll all the way down to '''Other Widgets'''
+ 5. Show your languages and translation counts publicly?  Set it to '''Yes'''
+ 6. Click on '''Save Changes'''
