@@ -1,7 +1,7 @@
 Translation Managers are volunteers that contribute to the DuckDuckGo community by reviewing and improving translations.
 
 ## What do they do?
-* Review translation and mark them as invalid if they are: completely wrong, inappropriate (for example spam) or do not use %s parameters correctly.
+* Review translations and mark them as invalid if they are: completely wrong, inappropriate (for example spam) or do not use %s parameters correctly.
 * Follow up on comments and/or questions from translators.
 
 ## You want to become a Translation Manager for language X?
@@ -34,7 +34,7 @@ Adding token notes is essential to help our community understand the purpose of 
 * Translations are informal.
   - German of Germany, Deutsch: Höflichkeitsform (Sie), Infinitiv und Indikativ
 
-## We are actively looking for Translation Managers for following languages, as we have none
+## Note there are no translation managers for the following languages:
 *  Albanian in Albania
 *  Arabic in Jordan
 *  Armenian in Armenia
