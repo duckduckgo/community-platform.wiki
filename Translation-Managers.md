@@ -1,4 +1,3 @@
-#  Translation Managers
 Translation Managers are volunteers that contribute to the DuckDuckGo community by reviewing and improving translations.
 
 ## What do they do?
