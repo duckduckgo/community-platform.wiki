@@ -9,16 +9,16 @@ Translation Helpers are volunteers that contribute to the DuckDuckGo community b
 If you'd like to help out, please add your name and how we can contact you to this list. And thank you!
 
 * Arabic (ar):
-  * Alan Nn (@SevDev on Slack)
+  * Alan Nn (@SevDev on [Slack](https://duckduckhack.slack.com))
 
 * Belarusian (be):
-  * Kanstantsin Melnikau ([@ConstMillers on Twitter](https://twitter.com/ConstMillers))
+  * Kanstantsin Melnikau ([@ConstMillers](https://twitter.com/ConstMillers) on Twitter)
 
 * Kurdish (ku):
-  * Alan Nn (@SevDev on Slack)
+  * Alan Nn (@SevDev on [Slack](https://duckduckhack.slack.com))
 
 * Serbian (sr):
-  * Digitalna Srbija ([@digitalnaSRB on Twitter](https://twitter.com/digitalnaSRB))
+  * Digitalna Srbija ([@digitalnaSRB](https://twitter.com/digitalnaSRB) on Twitter)
 
 ----
 ## Appendix
