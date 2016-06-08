@@ -8,11 +8,17 @@ Translation Helpers are volunteers that contribute to the DuckDuckGo community b
 ## Current helpers
 If you'd like to help out, please add your name and how we can contact you to this list. And thank you!
 
-* Serbian (sr):
-  * [Digitalna Srbija](https://twitter.com/digitalnaSRB)
+* Arabic (ar):
+  * Alan Nn (@SevDev on Slack)
 
 * Belarusian (be):
-  * [Kanstantsin Melnikau](https://twitter.com/ConstMillers)
+  * Kanstantsin Melnikau ([@ConstMillers on Twitter](https://twitter.com/ConstMillers))
+
+* Kurdish (ku):
+  * Alan Nn (@SevDev on Slack)
+
+* Serbian (sr):
+  * Digitalna Srbija ([@digitalnaSRB on Twitter](https://twitter.com/digitalnaSRB))
 
 ----
 ## Appendix
