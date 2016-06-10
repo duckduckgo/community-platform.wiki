@@ -19,6 +19,7 @@ If you'd like to help out, please add your name and how we can contact you to th
 
 * Serbian (sr):
   * Digitalna Srbija ([@digitalnaSRB](https://twitter.com/digitalnaSRB) on Twitter)
+  * Jovan Lukić ([@jovan_apple](https://twitter.com/jovan_apple) on Twitter)
 
 ----
 ## Appendix
