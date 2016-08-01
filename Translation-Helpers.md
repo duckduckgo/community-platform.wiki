@@ -21,6 +21,9 @@ If you'd like to help out, please add your name and how we can contact you to th
   * Digitalna Srbija ([@digitalnaSRB](https://twitter.com/digitalnaSRB) on Twitter)
   * Jovan Lukić ([@jovan_apple](https://twitter.com/jovan_apple) on Twitter)
 
+* Tamil (ta):
+  * Mohammed Ammar ([ksmammar](https://twitter.com/ksmammar) on Twitter)
+
 ----
 ## Appendix
 * See also [[Translation Managers]]
