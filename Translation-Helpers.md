@@ -22,7 +22,9 @@ If you'd like to help out, please add your name and how we can contact you to th
   * Jovan Lukić ([@jovan_apple](https://twitter.com/jovan_apple) on Twitter)
 
 * Tamil (ta):
-  * Mohammed Ammar ([ksmammar](https://twitter.com/ksmammar) on Twitter)
+  * Mohammed Ammar ([ksmammar](https://twitter.com/ksmammar) on Twitter) 
+  * Mohammed Adam  ([mohammed_adam24](https://twitter.com/mohammed_adam24) on Twitter) 
+
 
 ----
 ## Appendix
