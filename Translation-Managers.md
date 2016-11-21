@@ -11,9 +11,10 @@ Translation Managers are volunteers that contribute to the DuckDuckGo community 
 To enable this option see [Appendix](#show-your-languages-and-translation-counts-publicly)
 
 ### Onboarding procedures
-If you'd like to volunteer to be a token manager, please send your community platform account name to ddgc@duckduckgo.com so that we can get your account set up for token management. 
+<strike>If you'd like to volunteer to be a token manager, please send your community platform account name to ddgc@duckduckgo.com so that we can get your account set up for token management. 
 Please read our Translation documentation before you do so. 
-If you don't get a reply in 2 days, please retry or contact us at: inbound@duckduckgo.com
+If you don't get a reply in 2 days, please retry or contact us at: inbound@duckduckgo.com</strike>
+**Please note, we're not accepting applications for translation managers at this time.**
 
 ## Translation Manager Standard Operations
 * Your account on the Community Platform is publicly visible so other people can find and contact you.
